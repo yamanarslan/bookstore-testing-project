@@ -1,0 +1,45 @@
+Isolation check: each correction applied alone to a scratch copy of the original code (commit 9191340).
+Command per variant: python -m pytest -q
+
+=== Variant: none (original)
+FAILED tests/test_orders_lifecycle.py::test_T4_shipped_cancel_rejected
+FAILED tests/test_orders_lifecycle.py::test_cancelled_stock_can_be_ordered_again
+FAILED tests/test_orders_place.py::test_place_stores_total_calculated_with_flags
+FAILED tests/test_orders_place.py::test_place_quantity_within_stock[10-0]
+FAILED tests/test_orders_place.py::test_place_exactly_last_unit
+FAILED tests/test_pricing_discount.py::test_discount_complete_decision_table[DR1]
+FAILED tests/test_pricing_discount.py::test_discount_complete_decision_table[DR2]
+FAILED tests/test_pricing_discount.py::test_premium_discount_threshold_boundaries[10000-15]
+FAILED tests/test_pricing_discount.py::test_premium_and_coupon_do_not_stack[10000-15]
+FAILED tests/test_pricing_total.py::test_total_formula[10000-True-False-False-9000]
+10 failed, 107 passed in 0.11s
+
+=== Variant: D1 (sed 's/subtotal > 10000/subtotal >= 10000/' bookstore/pricing.py)
+FAILED tests/test_orders_lifecycle.py::test_T4_shipped_cancel_rejected
+FAILED tests/test_orders_lifecycle.py::test_cancelled_stock_can_be_ordered_again
+FAILED tests/test_orders_place.py::test_place_quantity_within_stock[10-0]
+FAILED tests/test_orders_place.py::test_place_exactly_last_unit
+4 failed, 113 passed in 0.10s
+
+=== Variant: D2 (quantity >= self.stock[sku] -> quantity > self.stock[sku])
+FAILED tests/test_orders_lifecycle.py::test_T4_shipped_cancel_rejected
+FAILED tests/test_orders_place.py::test_place_stores_total_calculated_with_flags
+FAILED tests/test_pricing_discount.py::test_discount_complete_decision_table[DR1]
+FAILED tests/test_pricing_discount.py::test_discount_complete_decision_table[DR2]
+FAILED tests/test_pricing_discount.py::test_premium_discount_threshold_boundaries[10000-15]
+FAILED tests/test_pricing_discount.py::test_premium_and_coupon_do_not_stack[10000-15]
+FAILED tests/test_pricing_total.py::test_total_formula[10000-True-False-False-9000]
+7 failed, 110 passed in 0.11s
+
+=== Variant: D3 (status == 'CANCELLED' -> status != 'PLACED')
+FAILED tests/test_orders_lifecycle.py::test_cancelled_stock_can_be_ordered_again
+FAILED tests/test_orders_place.py::test_place_stores_total_calculated_with_flags
+FAILED tests/test_orders_place.py::test_place_quantity_within_stock[10-0]
+FAILED tests/test_orders_place.py::test_place_exactly_last_unit
+FAILED tests/test_pricing_discount.py::test_discount_complete_decision_table[DR1]
+FAILED tests/test_pricing_discount.py::test_discount_complete_decision_table[DR2]
+FAILED tests/test_pricing_discount.py::test_premium_discount_threshold_boundaries[10000-15]
+FAILED tests/test_pricing_discount.py::test_premium_and_coupon_do_not_stack[10000-15]
+FAILED tests/test_pricing_total.py::test_total_formula[10000-True-False-False-9000]
+9 failed, 108 passed in 0.11s
+

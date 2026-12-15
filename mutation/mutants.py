@@ -98,3 +98,54 @@ MUTANTS = [
         "mutant": "self.stock[sku] += quantity",
     },
 ]
+
+ROUND_TWO_MUTANTS = [
+    {
+        "id": "M13",
+        "file": "bookstore/orders.py",
+        "line": 16,
+        "operator": "constant (argument replacement)",
+        "original": "premium, coupon, express",
+        "mutant": "premium, False, express",
+    },
+    {
+        "id": "M14",
+        "file": "bookstore/orders.py",
+        "line": 16,
+        "operator": "constant (argument replacement)",
+        "original": "coupon, express)",
+        "mutant": "coupon, False)",
+    },
+    {
+        "id": "M15",
+        "file": "bookstore/orders.py",
+        "line": 32,
+        "operator": "arithmetic",
+        "original": "+= order['quantity']",
+        "mutant": "-= order['quantity']",
+    },
+    {
+        "id": "M16",
+        "file": "bookstore/orders.py",
+        "line": 24,
+        "operator": "relational",
+        "original": "!= 'PLACED'",
+        "mutant": "== 'PLACED'",
+    },
+    {
+        "id": "M17",
+        "file": "bookstore/pricing.py",
+        "line": 4,
+        "operator": "constant",
+        "original": ">= 10000",
+        "mutant": ">= 9999",
+    },
+    {
+        "id": "M18",
+        "file": "bookstore/pricing.py",
+        "line": 19,
+        "operator": "constant",
+        "original": "return 500",
+        "mutant": "return 1000",
+    },
+]

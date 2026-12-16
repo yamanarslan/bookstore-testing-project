@@ -1,0 +1,69 @@
+Baseline (starter)
+..                                                                       [100%]
+--- generated xml file: /tmp/bookstore-baseline-tw4tkn1t/project/starter.xml ---
+2 passed in 0.13s
+Baseline (expanded_r1)
+........................................................................ [ 61%]
+.............................................                            [100%]
+- generated xml file: /tmp/bookstore-baseline-tw4tkn1t/project/expanded_r1.xml -
+117 passed in 0.28s
+Baseline (expanded_r2)
+........................................................................ [ 55%]
+.........................................................                [100%]
+- generated xml file: /tmp/bookstore-baseline-tw4tkn1t/project/expanded_r2.xml -
+129 passed in 2.85s
+M1 starter: survived
+M1 expanded_r1: killed
+M1 expanded_r2: killed
+M2 starter: survived
+M2 expanded_r1: killed
+M2 expanded_r2: killed
+M3 starter: survived
+M3 expanded_r1: killed
+M3 expanded_r2: killed
+M4 starter: survived
+M4 expanded_r1: killed
+M4 expanded_r2: killed
+M5 starter: survived
+M5 expanded_r1: killed
+M5 expanded_r2: killed
+M6 starter: killed
+M6 expanded_r1: killed
+M6 expanded_r2: killed
+M7 starter: survived
+M7 expanded_r1: killed
+M7 expanded_r2: killed
+M8 starter: survived
+M8 expanded_r1: killed
+M8 expanded_r2: killed
+M9 starter: survived
+M9 expanded_r1: killed
+M9 expanded_r2: killed
+M10 starter: survived
+M10 expanded_r1: killed
+M10 expanded_r2: killed
+M11 starter: survived
+M11 expanded_r1: killed
+M11 expanded_r2: killed
+M12 starter: killed
+M12 expanded_r1: killed
+M12 expanded_r2: killed
+M13 starter: survived
+M13 expanded_r1: survived
+M13 expanded_r2: killed
+M14 starter: survived
+M14 expanded_r1: survived
+M14 expanded_r2: killed
+M15 starter: survived
+M15 expanded_r1: killed
+M15 expanded_r2: killed
+M16 starter: survived
+M16 expanded_r1: killed
+M16 expanded_r2: killed
+M17 starter: survived
+M17 expanded_r1: killed
+M17 expanded_r2: killed
+M18 starter: survived
+M18 expanded_r1: killed
+M18 expanded_r2: killed
+Wrote mutation/results_round2.csv and mutation/results_round2.md

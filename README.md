@@ -38,6 +38,7 @@ Requirement traceability matrix (regenerates `docs/traceability.md`):
 | Mutation, round 1 (M1–M12, 2 suites) | `python mutation/run_mutants.py --round 1` | `mutation/results_round1.*`, `docs/mutation_round1.md` |
 | Mutation, round 2 (M1–M18, 3 suites) | `python mutation/run_mutants.py --round 2` | `mutation/results_round2.*`, `docs/mutation_round2.md` |
 | mutmut cross-check | `pip install mutmut && mutmut run && mutmut results` (Linux/macOS/WSL) | `evidence/04_mutation/` |
+| Results dashboard | `python tools/build_dashboard.py` (CI history: `python tools/export_ci_runs.py`, needs `gh`) | `dashboard/index.html` |
 | Flaky-test demonstration | `pip install -r flaky_demo/requirements-demo.txt && python flaky_demo/run_flaky_demo.py` | `evidence/07_flaky/`, `docs/flaky_investigation.md` |
 
 The flaky demo is deliberately outside `tests/`; `pytest` only collects `tests/` (`pyproject.toml`).

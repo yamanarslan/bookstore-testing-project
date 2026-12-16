@@ -1,0 +1,494 @@
+[
+ {
+  "run_number": 1,
+  "branch": "main",
+  "event": "push",
+  "sha": "9191340",
+  "title": "Phase A: design-derived pytest suite with requirement markers and tra…",
+  "conclusion": "failure",
+  "created_at": "2026-12-07T22:43:17Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/47937040439",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "failure",
+    "summary": "10 failed, 107 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 2,
+  "branch": "baseline-original",
+  "event": "push",
+  "sha": "eb887ca",
+  "title": "Initial commit: original starter code (baseline, unmodified)",
+  "conclusion": "success",
+  "created_at": "2026-12-07T22:43:25Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/47937063261",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "2 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 3,
+  "branch": "main",
+  "event": "push",
+  "sha": "71568fa",
+  "title": "Phase B: record expanded-suite failures on original code and defect r…",
+  "conclusion": "failure",
+  "created_at": "2026-12-10T10:52:41Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529579280",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "failure",
+    "summary": "10 failed, 107 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 4,
+  "branch": "fix/d1-premium-threshold",
+  "event": "push",
+  "sha": "025b192",
+  "title": "Fix D1: apply 15% premium discount at subtotal >= 10000 (Fixes #1)",
+  "conclusion": "failure",
+  "created_at": "2026-12-10T10:53:18Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529685729",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "failure",
+    "summary": "4 failed, 113 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 5,
+  "branch": "fix/d1-premium-threshold",
+  "event": "pull_request",
+  "sha": "025b192",
+  "title": "Fix D1: premium 15% discount at subtotal >= 10,000",
+  "conclusion": "failure",
+  "created_at": "2026-12-10T10:53:27Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529710997",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "failure",
+    "summary": "4 failed, 113 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 6,
+  "branch": "main",
+  "event": "push",
+  "sha": "1c15b71",
+  "title": "Merge pull request #4: Fix D1 (premium threshold)",
+  "conclusion": "failure",
+  "created_at": "2026-12-10T10:54:02Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529811209",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "failure",
+    "summary": "4 failed, 113 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 7,
+  "branch": "fix/d2-exact-stock",
+  "event": "push",
+  "sha": "343052f",
+  "title": "Fix D2: allow ordering exactly the available stock (Fixes #2)",
+  "conclusion": "failure",
+  "created_at": "2026-12-10T10:54:11Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529837939",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "failure",
+    "summary": "1 failed, 116 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 8,
+  "branch": "fix/d2-exact-stock",
+  "event": "pull_request",
+  "sha": "343052f",
+  "title": "Fix D2: allow ordering exactly the available stock",
+  "conclusion": "failure",
+  "created_at": "2026-12-10T10:54:14Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529845442",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "failure",
+    "summary": "1 failed, 116 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 9,
+  "branch": "main",
+  "event": "push",
+  "sha": "1898a69",
+  "title": "Merge pull request #5: Fix D2 (exact stock)",
+  "conclusion": "failure",
+  "created_at": "2026-12-10T10:54:58Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529965845",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "failure",
+    "summary": "1 failed, 116 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 10,
+  "branch": "fix/d3-shipped-cancel",
+  "event": "push",
+  "sha": "ec12864",
+  "title": "Fix D3: reject cancelling orders that are not PLACED (Fixes #3)",
+  "conclusion": "success",
+  "created_at": "2026-12-10T10:55:01Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529975841",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "117 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 11,
+  "branch": "fix/d3-shipped-cancel",
+  "event": "pull_request",
+  "sha": "ec12864",
+  "title": "Fix D3: reject cancelling orders that are not PLACED",
+  "conclusion": "success",
+  "created_at": "2026-12-10T10:55:03Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529983619",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "117 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 12,
+  "branch": "main",
+  "event": "push",
+  "sha": "a9b5922",
+  "title": "Merge pull request #6: Fix D3 (shipped cancel)",
+  "conclusion": "success",
+  "created_at": "2026-12-10T10:55:42Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48530094972",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "117 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 13,
+  "branch": "main",
+  "event": "push",
+  "sha": "8785568",
+  "title": "Phase B: coverage before/after (C0, C1, C2) with statement and branch…",
+  "conclusion": "success",
+  "created_at": "2026-12-10T10:57:12Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48530345042",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "117 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 14,
+  "branch": "mutation-experiment",
+  "event": "push",
+  "sha": "310d0f6",
+  "title": "Phase B: mutation round 1 analysis draft",
+  "conclusion": "success",
+  "created_at": "2026-12-10T15:35:46Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48582305937",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "117 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 15,
+  "branch": "mutation-experiment",
+  "event": "pull_request",
+  "sha": "310d0f6",
+  "title": "Mutation experiment round 1",
+  "conclusion": "success",
+  "created_at": "2026-12-10T16:19:39Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48591315819",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "117 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 16,
+  "branch": "main",
+  "event": "push",
+  "sha": "bbaa679",
+  "title": "Merge pull request #7: Mutation experiment round 1",
+  "conclusion": "success",
+  "created_at": "2026-12-10T16:20:32Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48591513476",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "117 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 17,
+  "branch": "week3-umut",
+  "event": "push",
+  "sha": "69e0a70",
+  "title": "Week 3: document round 2, property/load tests and flaky investigation…",
+  "conclusion": "success",
+  "created_at": "2026-12-15T12:33:25Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49540910877",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "129 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 18,
+  "branch": "week3-umut",
+  "event": "pull_request",
+  "sha": "69e0a70",
+  "title": "Week 3: round-2 tests, property and load tests, mutation round 2, flaky demo",
+  "conclusion": "success",
+  "created_at": "2026-12-16T10:56:54Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49780336547",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "129 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 19,
+  "branch": "main",
+  "event": "push",
+  "sha": "ee1108e",
+  "title": "Merge pull request #8: Week 3 tests, mutation round 2, flaky demo",
+  "conclusion": "success",
+  "created_at": "2026-12-16T10:57:39Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49780465283",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "129 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 20,
+  "branch": "ci-fault-demo",
+  "event": "push",
+  "sha": "62e8391",
+  "title": "TEMPORARY FAULT (CI demo): free-shipping threshold 15000 -> 16000",
+  "conclusion": "failure",
+  "created_at": "2026-12-16T10:58:33Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49780617275",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "failure",
+    "summary": "14 failed, 115 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 21,
+  "branch": "ci-fault-demo",
+  "event": "push",
+  "sha": "d65d89c",
+  "title": "Restore free-shipping threshold to 15000 (revert CI demo fault)",
+  "conclusion": "success",
+  "created_at": "2026-12-16T10:59:46Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49780825142",
+  "jobs": [
+   {
+    "name": "test",
+    "conclusion": "success",
+    "summary": "129 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 22,
+  "branch": "ci-improvements",
+  "event": "push",
+  "sha": "bbb81ae",
+  "title": "README: setup, test and experiment commands, documentation index, CI …",
+  "conclusion": "success",
+  "created_at": "2026-12-16T11:04:41Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49781726657",
+  "jobs": [
+   {
+    "name": "test (3.11)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   },
+   {
+    "name": "test (3.12)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   },
+   {
+    "name": "test (3.13)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 23,
+  "branch": "ci-improvements",
+  "event": "pull_request",
+  "sha": "bbb81ae",
+  "title": "CI: Python 3.11-3.13 matrix, job summary, artifacts; README",
+  "conclusion": "success",
+  "created_at": "2026-12-16T11:04:45Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49781737201",
+  "jobs": [
+   {
+    "name": "test (3.11)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   },
+   {
+    "name": "test (3.12)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   },
+   {
+    "name": "test (3.13)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 24,
+  "branch": "ci-improvements",
+  "event": "push",
+  "sha": "0879a1b",
+  "title": "Phase C: CI analysis, three recorded runs (green, injected fault, res…",
+  "conclusion": "success",
+  "created_at": "2026-12-16T11:06:36Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49782082547",
+  "jobs": [
+   {
+    "name": "test (3.11)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   },
+   {
+    "name": "test (3.12)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   },
+   {
+    "name": "test (3.13)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 25,
+  "branch": "ci-improvements",
+  "event": "pull_request",
+  "sha": "0879a1b",
+  "title": "CI: Python 3.11-3.13 matrix, job summary, artifacts; README",
+  "conclusion": "success",
+  "created_at": "2026-12-16T11:06:39Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49782094209",
+  "jobs": [
+   {
+    "name": "test (3.11)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   },
+   {
+    "name": "test (3.12)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   },
+   {
+    "name": "test (3.13)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   }
+  ]
+ },
+ {
+  "run_number": 26,
+  "branch": "main",
+  "event": "push",
+  "sha": "21090e3",
+  "title": "Merge pull request #9: CI matrix, job summary, artifacts, CI analysis",
+  "conclusion": "success",
+  "created_at": "2026-12-16T11:07:27Z",
+  "url": "https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49782241457",
+  "jobs": [
+   {
+    "name": "test (3.11)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   },
+   {
+    "name": "test (3.12)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   },
+   {
+    "name": "test (3.13)",
+    "conclusion": "success",
+    "summary": "129 passed"
+   }
+  ]
+ }
+]

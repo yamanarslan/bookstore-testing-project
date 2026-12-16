@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookstore testing project – results dashboard</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface: #ffffff; --page: #f9f9f9; --ink: #191919; --ink2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --good: #0aac23; --bad: #dc3c3d; --goodtext: #006c10; --badtext: #b42324;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface: #191919; --page: #0b0b0b; --ink: #efefef; --ink2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --good: #0aac23; --bad: #dc3c3d; --goodtext: #53c556; --badtext: #f07b7c;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface: #191919; --page: #0b0b0b; --ink: #efefef; --ink2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --s1: #338ced; --s2: #e76624; --good: #0aac23; --bad: #dc3c3d; --goodtext: #53c556; --badtext: #f07b7c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--page); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; padding: 28px 20px 48px; }
+main { max-width: 1080px; margin: 0 auto; }
+header h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+header p { margin: 0; color: var(--ink2); }
+a { color: var(--s1); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 22px 0 8px; }
+.tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 12px 14px; }
+.tl { color: var(--ink2); font-size: 12.5px; }
+.tv { font-size: 24px; font-weight: 600; margin: 2px 0; }
+.tn { color: var(--ink2); font-size: 12px; }
+.badge { font-weight: 600; white-space: nowrap; }
+.badge.good, .st.good { color: var(--goodtext); }
+.badge.bad, .st.bad { color: var(--badtext); }
+.st { font-weight: 600; white-space: nowrap; }
+section { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+section h2 { font-size: 16px; margin: 0 0 2px; font-weight: 600; }
+section .sub { color: var(--ink2); margin: 0 0 12px; font-size: 13px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+.two > section { margin-top: 16px; }
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+svg.strip { max-width: 720px; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--axis); stroke-width: 1; }
+.tick { fill: var(--ink2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.lab { fill: var(--ink); font-size: 12.5px; }
+.val { fill: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ico { fill: #ffffff; font-size: 13px; font-weight: 700; pointer-events: none; }
+g.hit:hover .val { fill: var(--ink); font-weight: 600; }
+g.hit:hover rect[rx] { opacity: .85; }
+.legend { display: flex; gap: 16px; color: var(--ink2); font-size: 12.5px; margin-bottom: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--ink2); font-weight: 600; border-bottom: 1px solid var(--axis); padding: 6px 8px; }
+td { border-bottom: 1px solid var(--grid); padding: 6px 8px; vertical-align: top; font-variant-numeric: tabular-nums; }
+table.grid td { white-space: nowrap; }
+.scroll { overflow-x: auto; }
+code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+details { margin-top: 10px; color: var(--ink2); font-size: 13px; }
+details summary { cursor: pointer; }
+details table { margin-top: 8px; color: var(--ink); }
+footer { color: var(--ink2); font-size: 12px; margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+<header>
+  <h1>Online Bookstore – test results dashboard</h1>
+  <p>Software Testing Project · Şekip Yaman Arslan, Umut Şahin · built 2026-12-16 19:21 UTC from commit <code>21090e3</code> · <a href="https://github.com/yamanarslan/bookstore-testing-project">repository</a> (private)</p>
+</header>
+
+<div class="tiles"><div class="tile"><div class="tl">Tests passing</div><div class="tv">129 / 129</div><div class="tn">6.2 s full run <span class="badge good">✓ pass</span></div></div><div class="tile"><div class="tl">Statement coverage</div><div class="tv">100 %</div><div class="tn">50 / 50 statements </div></div><div class="tile"><div class="tl">Branch coverage</div><div class="tv">100 %</div><div class="tn">26 / 26 branch outcomes </div></div><div class="tile"><div class="tl">Mutation score</div><div class="tv">100 %</div><div class="tn">18 / 18 hand-made mutants </div></div><div class="tile"><div class="tl">mutmut</div><div class="tv">82.8 %</div><div class="tn">101 / 122 killed </div></div><div class="tile"><div class="tl">Defects fixed</div><div class="tv">3 / 3</div><div class="tn">10 failing tests on original code </div></div><div class="tile"><div class="tl">CI runs</div><div class="tv">26</div><div class="tn">17 green · 9 red </div></div></div>
+
+<section>
+  <h2>Coverage reached 100 % only with the expanded suite</h2>
+  <p class="sub">Statement and branch coverage are computed separately from each coverage.xml. The fixes did not change the counts (C0 = C1).</p>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Statement coverage</span><span><i style="background:var(--s2)"></i>Branch coverage</span></div><svg viewBox="0 0 750 204" role="img" class="chart"><line x1="250.0" x2="250.0" y1="18" y2="200" class="grid"/><text x="250.0" y="12" class="tick" text-anchor="middle">0</text><line x1="345.0" x2="345.0" y1="18" y2="200" class="grid"/><text x="345.0" y="12" class="tick" text-anchor="middle">25</text><line x1="440.0" x2="440.0" y1="18" y2="200" class="grid"/><text x="440.0" y="12" class="tick" text-anchor="middle">50</text><line x1="535.0" x2="535.0" y1="18" y2="200" class="grid"/><text x="535.0" y="12" class="tick" text-anchor="middle">75</text><line x1="630.0" x2="630.0" y1="18" y2="200" class="grid"/><text x="630.0" y="12" class="tick" text-anchor="middle">100%</text><text x="240" y="47.0" class="lab" text-anchor="end">C0 · original code, starter suite</text><g class="hit"><title>C0 · original code, starter suite: statements 30/50</title><rect x="250" y="27" width="490" height="16" fill="transparent"/><path d="M250,28 H474.0 Q478.0,28 478.0,32 V38 Q478.0,42 474.0,42 H250 Z" fill="var(--s1)"/><text x="484.0" y="39" class="val">60.0 %</text></g><g class="hit"><title>C0 · original code, starter suite: branches 11/26</title><rect x="250" y="43" width="490" height="16" fill="transparent"/><path d="M250,44 H406.7692307692308 Q410.7692307692308,44 410.7692307692308,48 V54 Q410.7692307692308,58 406.7692307692308,58 H250 Z" fill="var(--s2)"/><text x="416.8" y="55" class="val">42.3 %</text></g><text x="240" y="91.0" class="lab" text-anchor="end">C1 · corrected code, starter suite</text><g class="hit"><title>C1 · corrected code, starter suite: statements 30/50</title><rect x="250" y="71" width="490" height="16" fill="transparent"/><path d="M250,72 H474.0 Q478.0,72 478.0,76 V82 Q478.0,86 474.0,86 H250 Z" fill="var(--s1)"/><text x="484.0" y="83" class="val">60.0 %</text></g><g class="hit"><title>C1 · corrected code, starter suite: branches 11/26</title><rect x="250" y="87" width="490" height="16" fill="transparent"/><path d="M250,88 H406.7692307692308 Q410.7692307692308,88 410.7692307692308,92 V98 Q410.7692307692308,102 406.7692307692308,102 H250 Z" fill="var(--s2)"/><text x="416.8" y="99" class="val">42.3 %</text></g><text x="240" y="135.0" class="lab" text-anchor="end">C2 · corrected code, expanded suite</text><g class="hit"><title>C2 · corrected code, expanded suite: statements 50/50</title><rect x="250" y="115" width="490" height="16" fill="transparent"/><path d="M250,116 H626.0 Q630.0,116 630.0,120 V126 Q630.0,130 626.0,130 H250 Z" fill="var(--s1)"/><text x="636.0" y="127" class="val">100.0 %</text></g><g class="hit"><title>C2 · corrected code, expanded suite: branches 26/26</title><rect x="250" y="131" width="490" height="16" fill="transparent"/><path d="M250,132 H626.0 Q630.0,132 630.0,136 V142 Q630.0,146 626.0,146 H250 Z" fill="var(--s2)"/><text x="636.0" y="143" class="val">100.0 %</text></g><text x="240" y="179.0" class="lab" text-anchor="end">Now · final suite (129 tests)</text><g class="hit"><title>Now · final suite (129 tests): statements 50/50</title><rect x="250" y="159" width="490" height="16" fill="transparent"/><path d="M250,160 H626.0 Q630.0,160 630.0,164 V170 Q630.0,174 626.0,174 H250 Z" fill="var(--s1)"/><text x="636.0" y="171" class="val">100.0 %</text></g><g class="hit"><title>Now · final suite (129 tests): branches 26/26</title><rect x="250" y="175" width="490" height="16" fill="transparent"/><path d="M250,176 H626.0 Q630.0,176 630.0,180 V186 Q630.0,190 626.0,190 H250 Z" fill="var(--s2)"/><text x="636.0" y="187" class="val">100.0 %</text></g><line x1="250" x2="250" y1="18" y2="200" class="axis"/></svg>
+  <details><summary>Show data</summary><table class=""><thead><tr><th>Measurement</th><th>Statements</th><th>Statement %</th><th>Branch outcomes</th><th>Branch %</th></tr></thead><tbody><tr><td>C0 · original code, starter suite</td><td>30/50</td><td>60.0</td><td>11/26</td><td>42.3</td></tr><tr><td>C1 · corrected code, starter suite</td><td>30/50</td><td>60.0</td><td>11/26</td><td>42.3</td></tr><tr><td>C2 · corrected code, expanded suite</td><td>50/50</td><td>100.0</td><td>26/26</td><td>100.0</td></tr><tr><td>Now · final suite (129 tests)</td><td>50/50</td><td>100.0</td><td>26/26</td><td>100.0</td></tr></tbody></table></details>
+</section>
+
+<section>
+  <h2>Mutation score shows what 100 % coverage does not</h2>
+  <p class="sub">Score = killed / (killed + non-equivalent survived). The round-1 suite already had 100 % coverage but missed the two argument-forwarding mutants (M13, M14); targeted tests closed the gap.</p>
+  <svg viewBox="0 0 750 224" role="img" class="chart"><line x1="250.0" x2="250.0" y1="18" y2="220" class="grid"/><text x="250.0" y="12" class="tick" text-anchor="middle">0</text><line x1="345.0" x2="345.0" y1="18" y2="220" class="grid"/><text x="345.0" y="12" class="tick" text-anchor="middle">25</text><line x1="440.0" x2="440.0" y1="18" y2="220" class="grid"/><text x="440.0" y="12" class="tick" text-anchor="middle">50</text><line x1="535.0" x2="535.0" y1="18" y2="220" class="grid"/><text x="535.0" y="12" class="tick" text-anchor="middle">75</text><line x1="630.0" x2="630.0" y1="18" y2="220" class="grid"/><text x="630.0" y="12" class="tick" text-anchor="middle">100%</text><text x="240" y="39.0" class="lab" text-anchor="end">Round 1 · starter suite</text><g class="hit"><title>Round 1 · starter suite: 2 of 12 mutants killed</title><rect x="250" y="27" width="490" height="16" fill="transparent"/><path d="M250,28 H309.33333333333337 Q313.33333333333337,28 313.33333333333337,32 V38 Q313.33333333333337,42 309.33333333333337,42 H250 Z" fill="var(--s1)"/><text x="319.3" y="39" class="val">16.7 %  (2/12)</text></g><text x="240" y="67.0" class="lab" text-anchor="end">Round 1 · expanded suite</text><g class="hit"><title>Round 1 · expanded suite: 12 of 12 mutants killed</title><rect x="250" y="55" width="490" height="16" fill="transparent"/><path d="M250,56 H626.0 Q630.0,56 630.0,60 V66 Q630.0,70 626.0,70 H250 Z" fill="var(--s1)"/><text x="636.0" y="67" class="val">100.0 %  (12/12)</text></g><text x="240" y="95.0" class="lab" text-anchor="end">Round 2 · starter suite</text><g class="hit"><title>Round 2 · starter suite: 2 of 18 mutants killed</title><rect x="250" y="83" width="490" height="16" fill="transparent"/><path d="M250,84 H288.22222222222223 Q292.22222222222223,84 292.22222222222223,88 V94 Q292.22222222222223,98 288.22222222222223,98 H250 Z" fill="var(--s1)"/><text x="298.2" y="95" class="val">11.1 %  (2/18)</text></g><text x="240" y="123.0" class="lab" text-anchor="end">Round 2 · round-1 expanded suite</text><g class="hit"><title>Round 2 · round-1 expanded suite: 16 of 18 mutants killed</title><rect x="250" y="111" width="490" height="16" fill="transparent"/><path d="M250,112 H583.7777777777777 Q587.7777777777777,112 587.7777777777777,116 V122 Q587.7777777777777,126 583.7777777777777,126 H250 Z" fill="var(--s1)"/><text x="593.8" y="123" class="val">88.9 %  (16/18)</text></g><text x="240" y="151.0" class="lab" text-anchor="end">Round 2 · final suite</text><g class="hit"><title>Round 2 · final suite: 18 of 18 mutants killed</title><rect x="250" y="139" width="490" height="16" fill="transparent"/><path d="M250,140 H626.0 Q630.0,140 630.0,144 V150 Q630.0,154 626.0,154 H250 Z" fill="var(--s1)"/><text x="636.0" y="151" class="val">100.0 %  (18/18)</text></g><text x="240" y="179.0" class="lab" text-anchor="end">mutmut · round 1</text><g class="hit"><title>mutmut · round 1: 99 of 122 mutants killed</title><rect x="250" y="167" width="490" height="16" fill="transparent"/><path d="M250,168 H554.360655737705 Q558.360655737705,168 558.360655737705,172 V178 Q558.360655737705,182 554.360655737705,182 H250 Z" fill="var(--s1)"/><text x="564.4" y="179" class="val">81.1 %  (99/122)</text></g><text x="240" y="207.0" class="lab" text-anchor="end">mutmut · round 2</text><g class="hit"><title>mutmut · round 2: 101 of 122 mutants killed</title><rect x="250" y="195" width="490" height="16" fill="transparent"/><path d="M250,196 H560.5901639344263 Q564.5901639344263,196 564.5901639344263,200 V206 Q564.5901639344263,210 560.5901639344263,210 H250 Z" fill="var(--s1)"/><text x="570.6" y="207" class="val">82.8 %  (101/122)</text></g><line x1="250" x2="250" y1="18" y2="220" class="axis"/></svg>
+  <details><summary>Show data</summary><table class=""><thead><tr><th>Experiment</th><th>Killed</th><th>Mutants</th><th>Score %</th></tr></thead><tbody><tr><td>Round 1 · starter suite</td><td>2</td><td>12</td><td>16.7</td></tr><tr><td>Round 1 · expanded suite</td><td>12</td><td>12</td><td>100.0</td></tr><tr><td>Round 2 · starter suite</td><td>2</td><td>18</td><td>11.1</td></tr><tr><td>Round 2 · round-1 expanded suite</td><td>16</td><td>18</td><td>88.9</td></tr><tr><td>Round 2 · final suite</td><td>18</td><td>18</td><td>100.0</td></tr><tr><td>mutmut · round 1</td><td>99</td><td>122</td><td>81.1</td></tr><tr><td>mutmut · round 2</td><td>101</td><td>122</td><td>82.8</td></tr></tbody></table></details>
+  <div class="scroll" style="margin-top:14px"><table class="grid"><thead><tr><th>Mutant</th><th>Location</th><th>Change</th><th>Operator</th><th>Starter</th><th>Round-1 suite</th><th>Final suite</th></tr></thead><tbody><tr><td><b>M1</b></td><td>pricing.py:2</td><td><code>subtotal &lt; 0</code> → <code>subtotal &lt;= 0</code></td><td>relational</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[False-False-0]
+tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[False-True-5]
+tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[True-False-10]
+tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[True-True-10]
+tests.test_pricing_discount::test_non_premium_rate_independent_of_threshold[0]
+tests.test_pricing_total::test_total_zero_subtotal[False-False-False-1000]
+tests.test_pricing_total::test_total_zero_subtotal[False-False-True-1500]
+tests.test_pricing_total::test_total_zero_subtotal[True-False-False-500]">✓ killed</span></td><td><span class="st good" title="tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[False-False-0]
+tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[False-True-5]
+tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[True-False-10]
+tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[True-True-10]
+tests.test_pricing_discount::test_non_premium_rate_independent_of_threshold[0]
+tests.test_pricing_total::test_total_zero_subtotal[False-False-False-1000]
+tests.test_pricing_total::test_total_zero_subtotal[False-False-True-1500]
+tests.test_pricing_total::test_total_zero_subtotal[True-False-False-500]
+tests.test_properties::test_discount_rate_matches_requirements
+tests.test_properties::test_order_total_is_bounded
+tests.test_properties::test_order_total_matches_integer_formula">✓ killed</span></td></tr><tr><td><b>M2</b></td><td>pricing.py:4</td><td><code>subtotal &gt;= 10000</code> → <code>subtotal &gt; 10000</code></td><td>relational</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_orders_place::test_place_stores_total_calculated_with_flags
+tests.test_pricing_discount::test_discount_complete_decision_table[DR1]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR2]
+tests.test_pricing_discount::test_premium_and_coupon_do_not_stack[10000-15]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[10000-15]
+tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]">✓ killed</span></td><td><span class="st good" title="tests.test_orders_place::test_place_stores_total_calculated_with_flags
+tests.test_pricing_discount::test_discount_complete_decision_table[DR1]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR2]
+tests.test_pricing_discount::test_premium_and_coupon_do_not_stack[10000-15]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[10000-15]
+tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]
+tests.test_properties::test_order_total_matches_integer_formula">✓ killed</span></td></tr><tr><td><b>M3</b></td><td>pricing.py:4</td><td><code>premium and subtotal</code> → <code>premium or subtotal</code></td><td>boolean (connector)</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_pricing_discount::test_discount_complete_decision_table[DR3]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR4]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR5]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR6]
+tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[True-False-10]
+tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[True-True-10]
+tests.test_pricing_discount::test_non_premium_rate_independent_of_threshold[10000]
+tests.test_pricing_discount::test_non_premium_rate_independent_of_threshold[10001]
+tests.test_pricing_discount::test_non_premium_rate_independent_of_threshold[20000]
+tests.test_pricing_discount::test_premium_and_coupon_do_not_stack[9999-10]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[1-10]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[9999-10]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_shipping_based_on_original_subtotal[15000-False-True-14250]
+tests.test_pricing_total::test_total_formula[15000-False-True-True-14250]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_flags::test_place_forwards_premium
+tests.test_orders_flags::test_place_uses_original_subtotal_for_free_shipping
+tests.test_pricing_discount::test_discount_complete_decision_table[DR3]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR4]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR5]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR6]
+tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[True-False-10]
+tests.test_pricing_discount::test_discount_zero_subtotal_is_valid[True-True-10]
+tests.test_pricing_discount::test_non_premium_rate_independent_of_threshold[10000]
+tests.test_pricing_discount::test_non_premium_rate_independent_of_threshold[10001]
+tests.test_pricing_discount::test_non_premium_rate_independent_of_threshold[20000]
+tests.test_pricing_discount::test_premium_and_coupon_do_not_stack[9999-10]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[1-10]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[9999-10]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_shipping_based_on_original_subtotal[15000-False-True-14250]
+tests.test_pricing_total::test_total_formula[15000-False-True-True-14250]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]
+tests.test_properties.TestBookstoreMachine::runTest
+tests.test_properties::test_discount_rate_matches_requirements
+tests.test_properties::test_order_total_matches_integer_formula">✓ killed</span></td></tr><tr><td><b>M4</b></td><td>pricing.py:5</td><td><code>return 15</code> → <code>return 10</code></td><td>constant</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_orders_place::test_place_stores_total_calculated_with_flags
+tests.test_pricing_discount::test_discount_complete_decision_table[DR1]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR2]
+tests.test_pricing_discount::test_premium_and_coupon_do_not_stack[10000-15]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[10000-15]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[1000000-15]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[10001-15]
+tests.test_pricing_total::test_discount_amount_rounded_down[10001-True-False-1500]
+tests.test_pricing_total::test_shipping_based_on_original_subtotal[16000-True-False-13600]
+tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]
+tests.test_pricing_total::test_total_formula[15000-True-False-False-12750]">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_place::test_place_stores_total_calculated_with_flags
+tests.test_pricing_discount::test_discount_complete_decision_table[DR1]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR2]
+tests.test_pricing_discount::test_premium_and_coupon_do_not_stack[10000-15]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[10000-15]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[1000000-15]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[10001-15]
+tests.test_pricing_total::test_discount_amount_rounded_down[10001-True-False-1500]
+tests.test_pricing_total::test_shipping_based_on_original_subtotal[16000-True-False-13600]
+tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]
+tests.test_pricing_total::test_total_formula[15000-True-False-False-12750]
+tests.test_properties.TestBookstoreMachine::runTest
+tests.test_properties::test_discount_rate_matches_requirements
+tests.test_properties::test_order_total_matches_integer_formula">✓ killed</span></td></tr><tr><td><b>M5</b></td><td>pricing.py:16</td><td><code>subtotal &gt;= 15000</code> → <code>subtotal &gt; 15000</code></td><td>relational</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_pricing_shipping::test_free_shipping_threshold_boundaries[15000-0]
+tests.test_pricing_shipping::test_premium_express_uses_premium_rate_or_free[15000]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR1]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR2]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR3]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR4]
+tests.test_pricing_total::test_shipping_based_on_original_subtotal[15000-False-True-14250]
+tests.test_pricing_total::test_total_formula[15000-False-True-True-14250]
+tests.test_pricing_total::test_total_formula[15000-True-False-False-12750]">✓ killed</span></td><td><span class="st good" title="tests.test_orders_flags::test_place_uses_original_subtotal_for_free_shipping
+tests.test_pricing_shipping::test_free_shipping_threshold_boundaries[15000-0]
+tests.test_pricing_shipping::test_premium_express_uses_premium_rate_or_free[15000]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR1]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR2]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR3]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR4]
+tests.test_pricing_total::test_shipping_based_on_original_subtotal[15000-False-True-14250]
+tests.test_pricing_total::test_total_formula[15000-False-True-True-14250]
+tests.test_pricing_total::test_total_formula[15000-True-False-False-12750]
+tests.test_properties::test_order_total_matches_integer_formula">✓ killed</span></td></tr><tr><td><b>M6</b></td><td>pricing.py:18</td><td><code>if premium:</code> → <code>if not premium:</code></td><td>boolean (negation)</td><td><span class="st good" title="tests.test_starter::test_standard_shipping">✓ killed</span></td><td><span class="st good" title="tests.test_orders_place::test_place_minimum_valid_unit_price
+tests.test_orders_place::test_place_stores_total_calculated_with_flags
+tests.test_orders_place::test_place_valid_order_updates_stock_total_and_status
+tests.test_pricing_shipping::test_free_shipping_threshold_boundaries[1-1000]
+tests.test_pricing_shipping::test_free_shipping_threshold_boundaries[14999-1000]
+tests.test_pricing_shipping::test_premium_express_uses_premium_rate_or_free[14999]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR5]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR6]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR7]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR8]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[False-False-1000]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[False-True-1500]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[True-False-500]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[True-True-500]
+tests.test_pricing_total::test_discount_amount_rounded_down[10001-True-False-1500]
+tests.test_pricing_total::test_discount_amount_rounded_down[19-False-True-0]
+tests.test_pricing_total::test_discount_amount_rounded_down[999-False-True-49]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]
+tests.test_pricing_total::test_total_formula[5000-False-False-False-6000]
+tests.test_pricing_total::test_total_formula[5000-False-False-True-6500]
+tests.test_pricing_total::test_total_formula[5000-False-True-False-5750]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]
+tests.test_pricing_total::test_total_zero_subtotal[False-False-False-1000]
+tests.test_pricing_total::test_total_zero_subtotal[False-False-True-1500]
+tests.test_pricing_total::test_total_zero_subtotal[True-False-False-500]
+tests.test_starter::test_standard_shipping">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_flags::test_place_forwards_coupon
+tests.test_orders_flags::test_place_forwards_coupon_and_express
+tests.test_orders_flags::test_place_forwards_express
+tests.test_orders_flags::test_place_forwards_premium
+tests.test_orders_place::test_place_minimum_valid_unit_price
+tests.test_orders_place::test_place_stores_total_calculated_with_flags
+tests.test_orders_place::test_place_valid_order_updates_stock_total_and_status
+tests.test_pricing_shipping::test_free_shipping_threshold_boundaries[1-1000]
+tests.test_pricing_shipping::test_free_shipping_threshold_boundaries[14999-1000]
+tests.test_pricing_shipping::test_premium_express_uses_premium_rate_or_free[14999]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR5]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR6]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR7]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR8]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[False-False-1000]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[False-True-1500]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[True-False-500]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[True-True-500]
+tests.test_pricing_total::test_discount_amount_rounded_down[10001-True-False-1500]
+tests.test_pricing_total::test_discount_amount_rounded_down[19-False-True-0]
+tests.test_pricing_total::test_discount_amount_rounded_down[999-False-True-49]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]
+tests.test_pricing_total::test_total_formula[5000-False-False-False-6000]
+tests.test_pricing_total::test_total_formula[5000-False-False-True-6500]
+tests.test_pricing_total::test_total_formula[5000-False-True-False-5750]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]
+tests.test_pricing_total::test_total_zero_subtotal[False-False-False-1000]
+tests.test_pricing_total::test_total_zero_subtotal[False-False-True-1500]
+tests.test_pricing_total::test_total_zero_subtotal[True-False-False-500]
+tests.test_properties.TestBookstoreMachine::runTest
+tests.test_properties::test_order_total_matches_integer_formula
+tests.test_properties::test_shipping_fee_matches_requirements
+tests.test_starter::test_standard_shipping">✓ killed</span></td></tr><tr><td><b>M7</b></td><td>pricing.py:21</td><td><code>return 1500</code> → <code>return 1000</code></td><td>constant</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_pricing_shipping::test_shipping_complete_decision_table[SR7]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[False-True-1500]
+tests.test_pricing_total::test_total_formula[5000-False-False-True-6500]
+tests.test_pricing_total::test_total_zero_subtotal[False-False-True-1500]">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_flags::test_place_forwards_coupon_and_express
+tests.test_orders_flags::test_place_forwards_express
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR7]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[False-True-1500]
+tests.test_pricing_total::test_total_formula[5000-False-False-True-6500]
+tests.test_pricing_total::test_total_zero_subtotal[False-False-True-1500]
+tests.test_properties.TestBookstoreMachine::runTest
+tests.test_properties::test_order_total_matches_integer_formula
+tests.test_properties::test_shipping_fee_matches_requirements">✓ killed</span></td></tr><tr><td><b>M8</b></td><td>pricing.py:27</td><td><code>subtotal - discount</code> → <code>subtotal + discount</code></td><td>arithmetic</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_orders_place::test_place_stores_total_calculated_with_flags
+tests.test_pricing_total::test_discount_amount_rounded_down[10001-True-False-1500]
+tests.test_pricing_total::test_discount_amount_rounded_down[999-False-True-49]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_shipping_based_on_original_subtotal[15000-False-True-14250]
+tests.test_pricing_total::test_shipping_based_on_original_subtotal[16000-True-False-13600]
+tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]
+tests.test_pricing_total::test_total_formula[15000-False-True-True-14250]
+tests.test_pricing_total::test_total_formula[15000-True-False-False-12750]
+tests.test_pricing_total::test_total_formula[5000-False-True-False-5750]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_flags::test_place_forwards_coupon
+tests.test_orders_flags::test_place_forwards_coupon_and_express
+tests.test_orders_flags::test_place_forwards_premium
+tests.test_orders_place::test_place_stores_total_calculated_with_flags
+tests.test_pricing_total::test_discount_amount_rounded_down[10001-True-False-1500]
+tests.test_pricing_total::test_discount_amount_rounded_down[999-False-True-49]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_shipping_based_on_original_subtotal[15000-False-True-14250]
+tests.test_pricing_total::test_shipping_based_on_original_subtotal[16000-True-False-13600]
+tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]
+tests.test_pricing_total::test_total_formula[15000-False-True-True-14250]
+tests.test_pricing_total::test_total_formula[15000-True-False-False-12750]
+tests.test_pricing_total::test_total_formula[5000-False-True-False-5750]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]
+tests.test_properties.TestBookstoreMachine::runTest
+tests.test_properties::test_order_total_is_bounded
+tests.test_properties::test_order_total_matches_integer_formula">✓ killed</span></td></tr><tr><td><b>M9</b></td><td>pricing.py:26</td><td><code>// 100</code> → <code>/ 100</code></td><td>arithmetic</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_pricing_total::test_discount_amount_rounded_down[10001-True-False-1500]
+tests.test_pricing_total::test_discount_amount_rounded_down[19-False-True-0]
+tests.test_pricing_total::test_discount_amount_rounded_down[999-False-True-49]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_pricing_total::test_discount_amount_rounded_down[10001-True-False-1500]
+tests.test_pricing_total::test_discount_amount_rounded_down[19-False-True-0]
+tests.test_pricing_total::test_discount_amount_rounded_down[999-False-True-49]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]
+tests.test_properties.TestBookstoreMachine::runTest
+tests.test_properties::test_order_total_matches_integer_formula">✓ killed</span></td></tr><tr><td><b>M10</b></td><td>orders.py:14</td><td><code>quantity &gt; self.stock[sku]</code> → <code>quantity &gt;= self.stock[sku]</code></td><td>relational</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_orders_lifecycle::test_cancelled_stock_can_be_ordered_again
+tests.test_orders_place::test_place_exactly_last_unit
+tests.test_orders_place::test_place_quantity_within_stock[10-0]">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_lifecycle::test_cancelled_stock_can_be_ordered_again
+tests.test_orders_place::test_place_exactly_last_unit
+tests.test_orders_place::test_place_quantity_within_stock[10-0]
+tests.test_properties.TestBookstoreMachine::runTest">✓ killed</span></td></tr><tr><td><b>M11</b></td><td>orders.py:12</td><td><code>unit_price &lt;= 0</code> → <code>unit_price &lt; 0</code></td><td>relational</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_orders_place::test_place_non_positive_unit_price_rejected[0]">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_place::test_place_non_positive_unit_price_rejected[0]
+tests.test_properties.TestBookstoreMachine::runTest">✓ killed</span></td></tr><tr><td><b>M12</b></td><td>orders.py:17</td><td><code>self.stock[sku] -= quantity</code> → <code>self.stock[sku] += quantity</code></td><td>arithmetic</td><td><span class="st good" title="tests.test_starter::test_order_reduces_stock">✓ killed</span></td><td><span class="st good" title="tests.test_orders_lifecycle::test_T1_placed_ship_becomes_shipped_stock_unchanged
+tests.test_orders_lifecycle::test_T2_placed_cancel_becomes_cancelled_stock_restored
+tests.test_orders_lifecycle::test_T4_shipped_cancel_rejected
+tests.test_orders_lifecycle::test_T6_cancelled_cancel_rejected_stock_restored_once
+tests.test_orders_lifecycle::test_cancel_restores_only_its_own_quantity
+tests.test_orders_lifecycle::test_cancelled_stock_can_be_ordered_again
+tests.test_orders_lifecycle::test_shipping_one_order_does_not_affect_another
+tests.test_orders_place::test_place_does_not_affect_other_skus
+tests.test_orders_place::test_place_exactly_last_unit
+tests.test_orders_place::test_place_quantity_within_stock[1-9]
+tests.test_orders_place::test_place_quantity_within_stock[10-0]
+tests.test_orders_place::test_place_quantity_within_stock[9-1]
+tests.test_orders_place::test_place_valid_order_updates_stock_total_and_status
+tests.test_starter::test_order_reduces_stock">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_lifecycle::test_T1_placed_ship_becomes_shipped_stock_unchanged
+tests.test_orders_lifecycle::test_T2_placed_cancel_becomes_cancelled_stock_restored
+tests.test_orders_lifecycle::test_T4_shipped_cancel_rejected
+tests.test_orders_lifecycle::test_T6_cancelled_cancel_rejected_stock_restored_once
+tests.test_orders_lifecycle::test_cancel_restores_only_its_own_quantity
+tests.test_orders_lifecycle::test_cancelled_stock_can_be_ordered_again
+tests.test_orders_lifecycle::test_shipping_one_order_does_not_affect_another
+tests.test_orders_place::test_place_does_not_affect_other_skus
+tests.test_orders_place::test_place_exactly_last_unit
+tests.test_orders_place::test_place_quantity_within_stock[1-9]
+tests.test_orders_place::test_place_quantity_within_stock[10-0]
+tests.test_orders_place::test_place_quantity_within_stock[9-1]
+tests.test_orders_place::test_place_valid_order_updates_stock_total_and_status
+tests.test_properties.TestBookstoreMachine::runTest
+tests.test_starter::test_order_reduces_stock">✓ killed</span></td></tr><tr><td><b>M13</b></td><td>orders.py:16</td><td><code>premium, coupon, express</code> → <code>premium, False, express</code></td><td>constant (argument replacement)</td><td><span class="st bad">✗ survived</span></td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_flags::test_place_forwards_coupon
+tests.test_orders_flags::test_place_forwards_coupon_and_express
+tests.test_properties.TestBookstoreMachine::runTest">✓ killed</span></td></tr><tr><td><b>M14</b></td><td>orders.py:16</td><td><code>coupon, express)</code> → <code>coupon, False)</code></td><td>constant (argument replacement)</td><td><span class="st bad">✗ survived</span></td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_flags::test_place_forwards_coupon_and_express
+tests.test_orders_flags::test_place_forwards_express
+tests.test_properties.TestBookstoreMachine::runTest">✓ killed</span></td></tr><tr><td><b>M15</b></td><td>orders.py:32</td><td><code>+= order[&#x27;quantity&#x27;]</code> → <code>-= order[&#x27;quantity&#x27;]</code></td><td>arithmetic</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_orders_lifecycle::test_T2_placed_cancel_becomes_cancelled_stock_restored
+tests.test_orders_lifecycle::test_T6_cancelled_cancel_rejected_stock_restored_once
+tests.test_orders_lifecycle::test_cancel_restores_only_its_own_quantity
+tests.test_orders_lifecycle::test_cancelled_stock_can_be_ordered_again
+tests.test_orders_lifecycle::test_shipping_one_order_does_not_affect_another">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_lifecycle::test_T2_placed_cancel_becomes_cancelled_stock_restored
+tests.test_orders_lifecycle::test_T6_cancelled_cancel_rejected_stock_restored_once
+tests.test_orders_lifecycle::test_cancel_restores_only_its_own_quantity
+tests.test_orders_lifecycle::test_cancelled_stock_can_be_ordered_again
+tests.test_orders_lifecycle::test_shipping_one_order_does_not_affect_another
+tests.test_properties.TestBookstoreMachine::runTest">✓ killed</span></td></tr><tr><td><b>M16</b></td><td>orders.py:24</td><td><code>!= &#x27;PLACED&#x27;</code> → <code>== &#x27;PLACED&#x27;</code></td><td>relational</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_orders_lifecycle::test_T1_placed_ship_becomes_shipped_stock_unchanged
+tests.test_orders_lifecycle::test_T3_shipped_ship_rejected
+tests.test_orders_lifecycle::test_T4_shipped_cancel_rejected
+tests.test_orders_lifecycle::test_T5_cancelled_ship_rejected
+tests.test_orders_lifecycle::test_T8_order_id_cannot_be_reused_in_any_state[shipped]
+tests.test_orders_lifecycle::test_shipping_one_order_does_not_affect_another
+tests.test_orders_lifecycle::test_transitions_keep_stored_total">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_lifecycle::test_T1_placed_ship_becomes_shipped_stock_unchanged
+tests.test_orders_lifecycle::test_T3_shipped_ship_rejected
+tests.test_orders_lifecycle::test_T4_shipped_cancel_rejected
+tests.test_orders_lifecycle::test_T5_cancelled_ship_rejected
+tests.test_orders_lifecycle::test_T8_order_id_cannot_be_reused_in_any_state[shipped]
+tests.test_orders_lifecycle::test_shipping_one_order_does_not_affect_another
+tests.test_orders_lifecycle::test_transitions_keep_stored_total
+tests.test_properties.TestBookstoreMachine::runTest">✓ killed</span></td></tr><tr><td><b>M17</b></td><td>pricing.py:4</td><td><code>&gt;= 10000</code> → <code>&gt;= 9999</code></td><td>constant</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_pricing_discount::test_discount_complete_decision_table[DR5]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR6]
+tests.test_pricing_discount::test_premium_and_coupon_do_not_stack[9999-10]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[9999-10]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]">✓ killed</span></td><td><span class="st good" title="tests.test_pricing_discount::test_discount_complete_decision_table[DR5]
+tests.test_pricing_discount::test_discount_complete_decision_table[DR6]
+tests.test_pricing_discount::test_premium_and_coupon_do_not_stack[9999-10]
+tests.test_pricing_discount::test_premium_discount_threshold_boundaries[9999-10]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]
+tests.test_properties::test_order_total_matches_integer_formula">✓ killed</span></td></tr><tr><td><b>M18</b></td><td>pricing.py:19</td><td><code>return 500</code> → <code>return 1000</code></td><td>constant</td><td><span class="st bad">✗ survived</span></td><td><span class="st good" title="tests.test_orders_place::test_place_stores_total_calculated_with_flags
+tests.test_pricing_shipping::test_premium_express_uses_premium_rate_or_free[14999]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR5]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR6]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[True-False-500]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[True-True-500]
+tests.test_pricing_total::test_discount_amount_rounded_down[10001-True-False-1500]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]
+tests.test_pricing_total::test_total_zero_subtotal[True-False-False-500]">✓ killed</span></td><td><span class="st good" title="tests.test_load::test_seeded_10000_operation_consistency
+tests.test_orders_flags::test_place_forwards_premium
+tests.test_orders_place::test_place_stores_total_calculated_with_flags
+tests.test_pricing_shipping::test_premium_express_uses_premium_rate_or_free[14999]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR5]
+tests.test_pricing_shipping::test_shipping_complete_decision_table[SR6]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[True-False-500]
+tests.test_pricing_shipping::test_shipping_zero_subtotal_is_valid[True-True-500]
+tests.test_pricing_total::test_discount_amount_rounded_down[10001-True-False-1500]
+tests.test_pricing_total::test_discount_amount_rounded_down[9999-True-False-999]
+tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]
+tests.test_pricing_total::test_total_formula[9999-True-False-False-9500]
+tests.test_pricing_total::test_total_zero_subtotal[True-False-False-500]
+tests.test_properties.TestBookstoreMachine::runTest
+tests.test_properties::test_order_total_matches_integer_formula
+tests.test_properties::test_shipping_fee_matches_requirements">✓ killed</span></td></tr></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Hover a “killed” cell to see the tests that killed the mutant.</p>
+</section>
+
+<section>
+  <h2>Three defects found, each fixed in its own pull request</h2>
+  <p class="sub">Failures per defect come from applying each fix alone to the original code (isolation check). CI on <code>main</code> confirms the drop.</p>
+  <table class=""><thead><tr><th>ID</th><th>Defect</th><th>Req.</th><th>Tests that failed only because of it</th><th>Issue</th><th>PR</th><th>Status</th></tr></thead><tbody><tr><td><b>D1</b></td><td>Premium 15 % discount missing at exactly 10,000</td><td>P2</td><td>6</td><td><a href="https://github.com/yamanarslan/bookstore-testing-project/issues/1">#1</a></td><td><a href="https://github.com/yamanarslan/bookstore-testing-project/pull/4">#4</a></td><td><span class="st good">✓ fixed</span></td></tr><tr><td><b>D2</b></td><td>Ordering exactly the available stock rejected</td><td>O1</td><td>3</td><td><a href="https://github.com/yamanarslan/bookstore-testing-project/issues/2">#2</a></td><td><a href="https://github.com/yamanarslan/bookstore-testing-project/pull/5">#5</a></td><td><span class="st good">✓ fixed</span></td></tr><tr><td><b>D3</b></td><td>SHIPPED order could be cancelled, stock restored</td><td>O3/O4</td><td>1</td><td><a href="https://github.com/yamanarslan/bookstore-testing-project/issues/3">#3</a></td><td><a href="https://github.com/yamanarslan/bookstore-testing-project/pull/6">#6</a></td><td><span class="st good">✓ fixed</span></td></tr></tbody></table>
+  <div style="margin-top:16px"><svg viewBox="0 0 750 168" role="img" class="chart"><line x1="250.0" x2="250.0" y1="18" y2="164" class="grid"/><text x="250.0" y="12" class="tick" text-anchor="middle">0</text><line x1="440.0" x2="440.0" y1="18" y2="164" class="grid"/><text x="440.0" y="12" class="tick" text-anchor="middle">5</text><line x1="630.0" x2="630.0" y1="18" y2="164" class="grid"/><text x="630.0" y="12" class="tick" text-anchor="middle">10</text><text x="240" y="39.0" class="lab" text-anchor="end">Run #1 on main · 9191340</text><g class="hit"><title>Run #1: 10 failed, 107 passed</title><rect x="250" y="27" width="490" height="16" fill="transparent"/><path d="M250,28 H626.0 Q630.0,28 630.0,32 V38 Q630.0,42 626.0,42 H250 Z" fill="var(--s1)"/><text x="636.0" y="39" class="val">10 failing</text></g><text x="240" y="67.0" class="lab" text-anchor="end">Run #3 on main · 71568fa</text><g class="hit"><title>Run #3: 10 failed, 107 passed</title><rect x="250" y="55" width="490" height="16" fill="transparent"/><path d="M250,56 H626.0 Q630.0,56 630.0,60 V66 Q630.0,70 626.0,70 H250 Z" fill="var(--s1)"/><text x="636.0" y="67" class="val">10 failing</text></g><text x="240" y="95.0" class="lab" text-anchor="end">Run #6 on main · 1c15b71</text><g class="hit"><title>Run #6: 4 failed, 113 passed</title><rect x="250" y="83" width="490" height="16" fill="transparent"/><path d="M250,84 H398.0 Q402.0,84 402.0,88 V94 Q402.0,98 398.0,98 H250 Z" fill="var(--s1)"/><text x="408.0" y="95" class="val">4 failing</text></g><text x="240" y="123.0" class="lab" text-anchor="end">Run #9 on main · 1898a69</text><g class="hit"><title>Run #9: 1 failed, 116 passed</title><rect x="250" y="111" width="490" height="16" fill="transparent"/><path d="M250,112 H284.0 Q288.0,112 288.0,116 V122 Q288.0,126 284.0,126 H250 Z" fill="var(--s1)"/><text x="294.0" y="123" class="val">1 failing</text></g><text x="240" y="151.0" class="lab" text-anchor="end">Run #12 on main · a9b5922</text><g class="hit"><title>Run #12: 117 passed</title><rect x="250" y="139" width="490" height="16" fill="transparent"/><text x="256.0" y="151" class="val">0 failing</text></g><line x1="250" x2="250" y1="18" y2="164" class="axis"/></svg></div>
+</section>
+
+<section>
+  <h2>CI history: 26 runs, 17 green, 9 red</h2>
+  <p class="sub">Every push and pull request. Red runs are the original code (#1, #3), the fixes in progress (#4–#9) and the deliberately injected fault (#20). Hover for details; click to open the run.</p>
+  <svg viewBox="0 0 684 50" class="chart strip" role="img"><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/47937040439"><g class="hit"><title>Run #1 · main · push · failure
+test: 10 failed, 107 passed
+Phase A: design-derived pytest suite with requirement markers and tra…</title><rect x="4" y="4" width="22" height="22" rx="4" fill="var(--bad)"/><text x="15" y="20" text-anchor="middle" class="ico">✗</text><text x="15" y="42" text-anchor="middle" class="tick">1</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/47937063261"><g class="hit"><title>Run #2 · baseline-original · push · success
+test: 2 passed
+Initial commit: original starter code (baseline, unmodified)</title><rect x="30" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="41" y="20" text-anchor="middle" class="ico">✓</text><text x="41" y="42" text-anchor="middle" class="tick">2</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529579280"><g class="hit"><title>Run #3 · main · push · failure
+test: 10 failed, 107 passed
+Phase B: record expanded-suite failures on original code and defect r…</title><rect x="56" y="4" width="22" height="22" rx="4" fill="var(--bad)"/><text x="67" y="20" text-anchor="middle" class="ico">✗</text><text x="67" y="42" text-anchor="middle" class="tick">3</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529685729"><g class="hit"><title>Run #4 · fix/d1-premium-threshold · push · failure
+test: 4 failed, 113 passed
+Fix D1: apply 15% premium discount at subtotal &gt;= 10000 (Fixes #1)</title><rect x="82" y="4" width="22" height="22" rx="4" fill="var(--bad)"/><text x="93" y="20" text-anchor="middle" class="ico">✗</text><text x="93" y="42" text-anchor="middle" class="tick">4</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529710997"><g class="hit"><title>Run #5 · fix/d1-premium-threshold · pull_request · failure
+test: 4 failed, 113 passed
+Fix D1: premium 15% discount at subtotal &gt;= 10,000</title><rect x="108" y="4" width="22" height="22" rx="4" fill="var(--bad)"/><text x="119" y="20" text-anchor="middle" class="ico">✗</text><text x="119" y="42" text-anchor="middle" class="tick">5</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529811209"><g class="hit"><title>Run #6 · main · push · failure
+test: 4 failed, 113 passed
+Merge pull request #4: Fix D1 (premium threshold)</title><rect x="134" y="4" width="22" height="22" rx="4" fill="var(--bad)"/><text x="145" y="20" text-anchor="middle" class="ico">✗</text><text x="145" y="42" text-anchor="middle" class="tick">6</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529837939"><g class="hit"><title>Run #7 · fix/d2-exact-stock · push · failure
+test: 1 failed, 116 passed
+Fix D2: allow ordering exactly the available stock (Fixes #2)</title><rect x="160" y="4" width="22" height="22" rx="4" fill="var(--bad)"/><text x="171" y="20" text-anchor="middle" class="ico">✗</text><text x="171" y="42" text-anchor="middle" class="tick">7</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529845442"><g class="hit"><title>Run #8 · fix/d2-exact-stock · pull_request · failure
+test: 1 failed, 116 passed
+Fix D2: allow ordering exactly the available stock</title><rect x="186" y="4" width="22" height="22" rx="4" fill="var(--bad)"/><text x="197" y="20" text-anchor="middle" class="ico">✗</text><text x="197" y="42" text-anchor="middle" class="tick">8</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529965845"><g class="hit"><title>Run #9 · main · push · failure
+test: 1 failed, 116 passed
+Merge pull request #5: Fix D2 (exact stock)</title><rect x="212" y="4" width="22" height="22" rx="4" fill="var(--bad)"/><text x="223" y="20" text-anchor="middle" class="ico">✗</text><text x="223" y="42" text-anchor="middle" class="tick">9</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529975841"><g class="hit"><title>Run #10 · fix/d3-shipped-cancel · push · success
+test: 117 passed
+Fix D3: reject cancelling orders that are not PLACED (Fixes #3)</title><rect x="238" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="249" y="20" text-anchor="middle" class="ico">✓</text><text x="249" y="42" text-anchor="middle" class="tick">10</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48529983619"><g class="hit"><title>Run #11 · fix/d3-shipped-cancel · pull_request · success
+test: 117 passed
+Fix D3: reject cancelling orders that are not PLACED</title><rect x="264" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="275" y="20" text-anchor="middle" class="ico">✓</text><text x="275" y="42" text-anchor="middle" class="tick">11</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48530094972"><g class="hit"><title>Run #12 · main · push · success
+test: 117 passed
+Merge pull request #6: Fix D3 (shipped cancel)</title><rect x="290" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="301" y="20" text-anchor="middle" class="ico">✓</text><text x="301" y="42" text-anchor="middle" class="tick">12</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48530345042"><g class="hit"><title>Run #13 · main · push · success
+test: 117 passed
+Phase B: coverage before/after (C0, C1, C2) with statement and branch…</title><rect x="316" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="327" y="20" text-anchor="middle" class="ico">✓</text><text x="327" y="42" text-anchor="middle" class="tick">13</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48582305937"><g class="hit"><title>Run #14 · mutation-experiment · push · success
+test: 117 passed
+Phase B: mutation round 1 analysis draft</title><rect x="342" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="353" y="20" text-anchor="middle" class="ico">✓</text><text x="353" y="42" text-anchor="middle" class="tick">14</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48591315819"><g class="hit"><title>Run #15 · mutation-experiment · pull_request · success
+test: 117 passed
+Mutation experiment round 1</title><rect x="368" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="379" y="20" text-anchor="middle" class="ico">✓</text><text x="379" y="42" text-anchor="middle" class="tick">15</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/48591513476"><g class="hit"><title>Run #16 · main · push · success
+test: 117 passed
+Merge pull request #7: Mutation experiment round 1</title><rect x="394" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="405" y="20" text-anchor="middle" class="ico">✓</text><text x="405" y="42" text-anchor="middle" class="tick">16</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49540910877"><g class="hit"><title>Run #17 · week3-umut · push · success
+test: 129 passed
+Week 3: document round 2, property/load tests and flaky investigation…</title><rect x="420" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="431" y="20" text-anchor="middle" class="ico">✓</text><text x="431" y="42" text-anchor="middle" class="tick">17</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49780336547"><g class="hit"><title>Run #18 · week3-umut · pull_request · success
+test: 129 passed
+Week 3: round-2 tests, property and load tests, mutation round 2, flaky demo</title><rect x="446" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="457" y="20" text-anchor="middle" class="ico">✓</text><text x="457" y="42" text-anchor="middle" class="tick">18</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49780465283"><g class="hit"><title>Run #19 · main · push · success
+test: 129 passed
+Merge pull request #8: Week 3 tests, mutation round 2, flaky demo</title><rect x="472" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="483" y="20" text-anchor="middle" class="ico">✓</text><text x="483" y="42" text-anchor="middle" class="tick">19</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49780617275"><g class="hit"><title>Run #20 · ci-fault-demo · push · failure
+test: 14 failed, 115 passed
+TEMPORARY FAULT (CI demo): free-shipping threshold 15000 -&gt; 16000</title><rect x="498" y="4" width="22" height="22" rx="4" fill="var(--bad)"/><text x="509" y="20" text-anchor="middle" class="ico">✗</text><text x="509" y="42" text-anchor="middle" class="tick">20</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49780825142"><g class="hit"><title>Run #21 · ci-fault-demo · push · success
+test: 129 passed
+Restore free-shipping threshold to 15000 (revert CI demo fault)</title><rect x="524" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="535" y="20" text-anchor="middle" class="ico">✓</text><text x="535" y="42" text-anchor="middle" class="tick">21</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49781726657"><g class="hit"><title>Run #22 · ci-improvements · push · success
+test (3.11): 129 passed; test (3.12): 129 passed; test (3.13): 129 passed
+README: setup, test and experiment commands, documentation index, CI …</title><rect x="550" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="561" y="20" text-anchor="middle" class="ico">✓</text><text x="561" y="42" text-anchor="middle" class="tick">22</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49781737201"><g class="hit"><title>Run #23 · ci-improvements · pull_request · success
+test (3.11): 129 passed; test (3.12): 129 passed; test (3.13): 129 passed
+CI: Python 3.11-3.13 matrix, job summary, artifacts; README</title><rect x="576" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="587" y="20" text-anchor="middle" class="ico">✓</text><text x="587" y="42" text-anchor="middle" class="tick">23</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49782082547"><g class="hit"><title>Run #24 · ci-improvements · push · success
+test (3.11): 129 passed; test (3.12): 129 passed; test (3.13): 129 passed
+Phase C: CI analysis, three recorded runs (green, injected fault, res…</title><rect x="602" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="613" y="20" text-anchor="middle" class="ico">✓</text><text x="613" y="42" text-anchor="middle" class="tick">24</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49782094209"><g class="hit"><title>Run #25 · ci-improvements · pull_request · success
+test (3.11): 129 passed; test (3.12): 129 passed; test (3.13): 129 passed
+CI: Python 3.11-3.13 matrix, job summary, artifacts; README</title><rect x="628" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="639" y="20" text-anchor="middle" class="ico">✓</text><text x="639" y="42" text-anchor="middle" class="tick">25</text></g></a><a href="https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49782241457"><g class="hit"><title>Run #26 · main · push · success
+test (3.11): 129 passed; test (3.12): 129 passed; test (3.13): 129 passed
+Merge pull request #9: CI matrix, job summary, artifacts, CI analysis</title><rect x="654" y="4" width="22" height="22" rx="4" fill="var(--good)"/><text x="665" y="20" text-anchor="middle" class="ico">✓</text><text x="665" y="42" text-anchor="middle" class="tick">26</text></g></a></svg>
+  <details><summary>Show data</summary><table class=""><thead><tr><th>Run</th><th>Branch</th><th>Event</th><th>Commit</th><th>Result</th><th>Jobs</th></tr></thead><tbody><tr><td>1</td><td>main</td><td>push</td><td>9191340</td><td>failure</td><td>test: 10 failed, 107 passed</td></tr><tr><td>2</td><td>baseline-original</td><td>push</td><td>eb887ca</td><td>success</td><td>test: 2 passed</td></tr><tr><td>3</td><td>main</td><td>push</td><td>71568fa</td><td>failure</td><td>test: 10 failed, 107 passed</td></tr><tr><td>4</td><td>fix/d1-premium-threshold</td><td>push</td><td>025b192</td><td>failure</td><td>test: 4 failed, 113 passed</td></tr><tr><td>5</td><td>fix/d1-premium-threshold</td><td>pull_request</td><td>025b192</td><td>failure</td><td>test: 4 failed, 113 passed</td></tr><tr><td>6</td><td>main</td><td>push</td><td>1c15b71</td><td>failure</td><td>test: 4 failed, 113 passed</td></tr><tr><td>7</td><td>fix/d2-exact-stock</td><td>push</td><td>343052f</td><td>failure</td><td>test: 1 failed, 116 passed</td></tr><tr><td>8</td><td>fix/d2-exact-stock</td><td>pull_request</td><td>343052f</td><td>failure</td><td>test: 1 failed, 116 passed</td></tr><tr><td>9</td><td>main</td><td>push</td><td>1898a69</td><td>failure</td><td>test: 1 failed, 116 passed</td></tr><tr><td>10</td><td>fix/d3-shipped-cancel</td><td>push</td><td>ec12864</td><td>success</td><td>test: 117 passed</td></tr><tr><td>11</td><td>fix/d3-shipped-cancel</td><td>pull_request</td><td>ec12864</td><td>success</td><td>test: 117 passed</td></tr><tr><td>12</td><td>main</td><td>push</td><td>a9b5922</td><td>success</td><td>test: 117 passed</td></tr><tr><td>13</td><td>main</td><td>push</td><td>8785568</td><td>success</td><td>test: 117 passed</td></tr><tr><td>14</td><td>mutation-experiment</td><td>push</td><td>310d0f6</td><td>success</td><td>test: 117 passed</td></tr><tr><td>15</td><td>mutation-experiment</td><td>pull_request</td><td>310d0f6</td><td>success</td><td>test: 117 passed</td></tr><tr><td>16</td><td>main</td><td>push</td><td>bbaa679</td><td>success</td><td>test: 117 passed</td></tr><tr><td>17</td><td>week3-umut</td><td>push</td><td>69e0a70</td><td>success</td><td>test: 129 passed</td></tr><tr><td>18</td><td>week3-umut</td><td>pull_request</td><td>69e0a70</td><td>success</td><td>test: 129 passed</td></tr><tr><td>19</td><td>main</td><td>push</td><td>ee1108e</td><td>success</td><td>test: 129 passed</td></tr><tr><td>20</td><td>ci-fault-demo</td><td>push</td><td>62e8391</td><td>failure</td><td>test: 14 failed, 115 passed</td></tr><tr><td>21</td><td>ci-fault-demo</td><td>push</td><td>d65d89c</td><td>success</td><td>test: 129 passed</td></tr><tr><td>22</td><td>ci-improvements</td><td>push</td><td>bbb81ae</td><td>success</td><td>test (3.11): 129 passed; test (3.12): 129 passed; test (3.13): 129 passed</td></tr><tr><td>23</td><td>ci-improvements</td><td>pull_request</td><td>bbb81ae</td><td>success</td><td>test (3.11): 129 passed; test (3.12): 129 passed; test (3.13): 129 passed</td></tr><tr><td>24</td><td>ci-improvements</td><td>push</td><td>0879a1b</td><td>success</td><td>test (3.11): 129 passed; test (3.12): 129 passed; test (3.13): 129 passed</td></tr><tr><td>25</td><td>ci-improvements</td><td>pull_request</td><td>0879a1b</td><td>success</td><td>test (3.11): 129 passed; test (3.12): 129 passed; test (3.13): 129 passed</td></tr><tr><td>26</td><td>main</td><td>push</td><td>21090e3</td><td>success</td><td>test (3.11): 129 passed; test (3.12): 129 passed; test (3.13): 129 passed</td></tr></tbody></table></details>
+</section>
+
+<div class="two">
+<section>
+  <h2>129 test cases traced to 8 requirements</h2>
+  <p class="sub">Count of test cases carrying each requirement marker (a test can verify several). Untraced: 2 (the two original starter tests).</p>
+  <svg viewBox="0 0 460 252" role="img" class="chart"><line x1="170.0" x2="170.0" y1="18" y2="248" class="grid"/><text x="170.0" y="12" class="tick" text-anchor="middle">0</text><line x1="295.0" x2="295.0" y1="18" y2="248" class="grid"/><text x="295.0" y="12" class="tick" text-anchor="middle">20</text><line x1="420.0" x2="420.0" y1="18" y2="248" class="grid"/><text x="420.0" y="12" class="tick" text-anchor="middle">40</text><text x="160" y="39.0" class="lab" text-anchor="end">P1 · Negative subtotal invalid</text><g class="hit"><title>P1: 29 test cases</title><rect x="170" y="27" width="280" height="16" fill="transparent"/><path d="M170,28 H347.25 Q351.25,28 351.25,32 V38 Q351.25,42 347.25,42 H170 Z" fill="var(--s1)"/><text x="357.2" y="39" class="val">29</text></g><text x="160" y="67.0" class="lab" text-anchor="end">P2 · Discount rate</text><g class="hit"><title>P2: 29 test cases</title><rect x="170" y="55" width="280" height="16" fill="transparent"/><path d="M170,56 H347.25 Q351.25,56 351.25,60 V66 Q351.25,70 347.25,70 H170 Z" fill="var(--s1)"/><text x="357.2" y="67" class="val">29</text></g><text x="160" y="95.0" class="lab" text-anchor="end">P3 · Shipping fee</text><g class="hit"><title>P3: 23 test cases</title><rect x="170" y="83" width="280" height="16" fill="transparent"/><path d="M170,84 H309.75 Q313.75,84 313.75,88 V94 Q313.75,98 309.75,98 H170 Z" fill="var(--s1)"/><text x="319.8" y="95" class="val">23</text></g><text x="160" y="123.0" class="lab" text-anchor="end">P4 · Order total</text><g class="hit"><title>P4: 27 test cases</title><rect x="170" y="111" width="280" height="16" fill="transparent"/><path d="M170,112 H334.75 Q338.75,112 338.75,116 V122 Q338.75,126 334.75,126 H170 Z" fill="var(--s1)"/><text x="344.8" y="123" class="val">27</text></g><text x="160" y="151.0" class="lab" text-anchor="end">O1 · Order validation</text><g class="hit"><title>O1: 24 test cases</title><rect x="170" y="139" width="280" height="16" fill="transparent"/><path d="M170,140 H316.0 Q320.0,140 320.0,144 V150 Q320.0,154 316.0,154 H170 Z" fill="var(--s1)"/><text x="326.0" y="151" class="val">24</text></g><text x="160" y="179.0" class="lab" text-anchor="end">O2 · Successful order</text><g class="hit"><title>O2: 17 test cases</title><rect x="170" y="167" width="280" height="16" fill="transparent"/><path d="M170,168 H272.25 Q276.25,168 276.25,172 V178 Q276.25,182 272.25,182 H170 Z" fill="var(--s1)"/><text x="282.2" y="179" class="val">17</text></g><text x="160" y="207.0" class="lab" text-anchor="end">O3 · Ship / cancel</text><g class="hit"><title>O3: 12 test cases</title><rect x="170" y="195" width="280" height="16" fill="transparent"/><path d="M170,196 H241.0 Q245.0,196 245.0,200 V206 Q245.0,210 241.0,210 H170 Z" fill="var(--s1)"/><text x="251.0" y="207" class="val">12</text></g><text x="160" y="235.0" class="lab" text-anchor="end">O4 · Terminal states</text><g class="hit"><title>O4: 14 test cases</title><rect x="170" y="223" width="280" height="16" fill="transparent"/><path d="M170,224 H253.5 Q257.5,224 257.5,228 V234 Q257.5,238 253.5,238 H170 Z" fill="var(--s1)"/><text x="263.5" y="235" class="val">14</text></g><line x1="170" x2="170" y1="18" y2="248" class="axis"/></svg>
+  <details><summary>Test cases per file</summary><table class=""><thead><tr><th>Test file</th><th>Test cases</th></tr></thead><tbody><tr><td><code>TestBookstoreMachine.py</code></td><td>1</td></tr><tr><td><code>test_load.py</code></td><td>1</td></tr><tr><td><code>test_orders_flags.py</code></td><td>5</td></tr><tr><td><code>test_orders_lifecycle.py</code></td><td>17</td></tr><tr><td><code>test_orders_place.py</code></td><td>23</td></tr><tr><td><code>test_pricing_discount.py</code></td><td>32</td></tr><tr><td><code>test_pricing_shipping.py</code></td><td>26</td></tr><tr><td><code>test_pricing_total.py</code></td><td>17</td></tr><tr><td><code>test_properties.py</code></td><td>5</td></tr><tr><td><code>test_starter.py</code></td><td>2</td></tr></tbody></table></details>
+</section>
+<section>
+  <h2>Load test: 10,000 operations stay consistent</h2>
+  <p class="sub">Seeded operation sequence; invariants checked after every step. Timing is measured, not asserted.</p>
+  <table class=""><thead><tr><th>Run</th><th>Operations</th><th>Seconds</th><th>Operations / s</th></tr></thead><tbody><tr><td>1</td><td>10,000</td><td>0.483</td><td>20,684</td></tr><tr><td>2</td><td>10,000</td><td>0.483</td><td>20,723</td></tr><tr><td>3</td><td>10,000</td><td>0.474</td><td>21,098</td></tr></tbody></table>
+  <details><summary>Operation mix</summary><table class=""><thead><tr><th>Operation → outcome</th><th>Count</th></tr></thead><tbody><tr><td>cancel → KeyError</td><td>1,498</td></tr><tr><td>cancel → ValueError</td><td>837</td></tr><tr><td>cancel → success</td><td>203</td></tr><tr><td>place/duplicate → ValueError</td><td>464</td></tr><tr><td>place/excess_stock → ValueError</td><td>444</td></tr><tr><td>place/negative_price → ValueError</td><td>470</td></tr><tr><td>place/negative_quantity → ValueError</td><td>516</td></tr><tr><td>place/out_of_stock → ValueError</td><td>1,107</td></tr><tr><td>place/unknown_sku → ValueError</td><td>484</td></tr><tr><td>place/valid → success</td><td>446</td></tr><tr><td>place/zero_price → ValueError</td><td>536</td></tr><tr><td>place/zero_quantity → ValueError</td><td>493</td></tr><tr><td>ship → KeyError</td><td>1,416</td></tr><tr><td>ship → ValueError</td><td>843</td></tr><tr><td>ship → success</td><td>243</td></tr></tbody></table></details>
+</section>
+</div>
+
+<section>
+  <h2>Flaky-test demonstration</h2>
+  <p class="sub">Run outside the main suite. “Before” files fail in some runs; the repaired “after” files pass every run.</p>
+  <table class=""><thead><tr><th>Demo file</th><th>Runs</th><th>Passed</th><th>Failed</th><th>Verdict</th></tr></thead><tbody><tr><td><code>demo_shared_state_before.py</code></td><td>10</td><td>8</td><td>2</td><td><span class="st bad">✗ flaky</span></td></tr><tr><td><code>demo_shared_state_after.py</code></td><td>10</td><td>10</td><td>0</td><td><span class="st good">✓ stable</span></td></tr><tr><td><code>demo_random_before.py</code></td><td>10</td><td>9</td><td>1</td><td><span class="st bad">✗ flaky</span></td></tr><tr><td><code>demo_random_after.py</code></td><td>10</td><td>10</td><td>0</td><td><span class="st good">✓ stable</span></td></tr></tbody></table>
+</section>
+
+<footer>Generated by <code>python tools/build_dashboard.py</code>. All figures are read from the repository's evidence files and a fresh test run.</footer>
+</main>
+</div>
+</body>
+</html>

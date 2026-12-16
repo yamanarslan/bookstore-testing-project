@@ -1,0 +1,380 @@
+﻿2026-12-16T10:57:42.4390608Z Current runner version: '2.338.2'
+2026-12-16T10:57:42.4416264Z ##[group]Runner Image Provisioner
+2026-12-16T10:57:42.4417556Z Hosted Compute Agent
+2026-12-16T10:57:42.4418131Z Version: 20261111.635
+2026-12-16T10:57:42.4418672Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T10:57:42.4419389Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T10:57:42.4419996Z Worker ID: {a81419a7-545c-4be8-9388-009642179339}
+2026-12-16T10:57:42.4420719Z Region: southcentralus
+2026-12-16T10:57:42.4421269Z Cloud: Azure
+2026-12-16T10:57:42.4421727Z ##[endgroup]
+2026-12-16T10:57:42.4423185Z ##[group]Operating System
+2026-12-16T10:57:42.4423733Z Ubuntu
+2026-12-16T10:57:42.4424260Z 26.04.1
+2026-12-16T10:57:42.4424768Z LTS
+2026-12-16T10:57:42.4425512Z ##[endgroup]
+2026-12-16T10:57:42.4426065Z ##[group]Runner Image
+2026-12-16T10:57:42.4426600Z Image: ubuntu-26.04
+2026-12-16T10:57:42.4427187Z Version: 20261129.15.1
+2026-12-16T10:57:42.4428369Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T10:57:42.4429834Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T10:57:42.4430749Z ##[endgroup]
+2026-12-16T10:57:42.4431892Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T10:57:42.4433753Z Contents: read
+2026-12-16T10:57:42.4434333Z Metadata: read
+2026-12-16T10:57:42.4434838Z Packages: read
+2026-12-16T10:57:42.4435513Z ##[endgroup]
+2026-12-16T10:57:42.4437642Z Secret source: Actions
+2026-12-16T10:57:42.4438451Z Cache mode: write
+2026-12-16T10:57:42.4439132Z Prepare workflow directory
+2026-12-16T10:57:42.4743666Z Prepare all required actions
+2026-12-16T10:57:42.4808063Z Getting action download info
+2026-12-16T10:57:42.9290560Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T10:57:43.3510577Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-16T10:57:43.5307315Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-16T10:57:43.8727157Z Complete job name: test
+2026-12-16T10:57:43.9377464Z ##[group]Run actions/checkout@v4
+2026-12-16T10:57:43.9379472Z with:
+2026-12-16T10:57:43.9380575Z   repository: yamanarslan/bookstore-testing-project
+2026-12-16T10:57:43.9392856Z   token: ***
+2026-12-16T10:57:43.9399074Z   ssh-strict: true
+2026-12-16T10:57:43.9399944Z   ssh-user: git
+2026-12-16T10:57:43.9400563Z   persist-credentials: true
+2026-12-16T10:57:43.9402161Z   clean: true
+2026-12-16T10:57:43.9404272Z   sparse-checkout-cone-mode: true
+2026-12-16T10:57:43.9404893Z   fetch-depth: 1
+2026-12-16T10:57:43.9405481Z   fetch-tags: false
+2026-12-16T10:57:43.9406016Z   show-progress: true
+2026-12-16T10:57:43.9406547Z   lfs: false
+2026-12-16T10:57:43.9408190Z   submodules: false
+2026-12-16T10:57:43.9409357Z   set-safe-directory: true
+2026-12-16T10:57:43.9410097Z   allow-unsafe-pr-checkout: false
+2026-12-16T10:57:43.9411087Z ##[endgroup]
+2026-12-16T10:57:44.1501076Z Syncing repository: yamanarslan/bookstore-testing-project
+2026-12-16T10:57:44.1504270Z ##[group]Getting Git version info
+2026-12-16T10:57:44.1506170Z Working directory is '/home/runner/work/bookstore-testing-project/bookstore-testing-project'
+2026-12-16T10:57:44.1509558Z [command]/usr/bin/git version
+2026-12-16T10:57:44.1566392Z git version 2.56.1
+2026-12-16T10:57:44.1609559Z ##[endgroup]
+2026-12-16T10:57:44.1618161Z Temporarily overriding HOME='/home/runner/work/_temp/db27b086-04d5-4955-9e34-0112892bdc11' before making global git config changes
+2026-12-16T10:57:44.1620836Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T10:57:44.1623445Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bookstore-testing-project/bookstore-testing-project
+2026-12-16T10:57:44.1684750Z Deleting the contents of '/home/runner/work/bookstore-testing-project/bookstore-testing-project'
+2026-12-16T10:57:44.1698737Z ##[group]Initializing the repository
+2026-12-16T10:57:44.1700870Z [command]/usr/bin/git init /home/runner/work/bookstore-testing-project/bookstore-testing-project
+2026-12-16T10:57:44.1827012Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T10:57:44.1853015Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T10:57:44.1863450Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T10:57:44.1878376Z hint: call:
+2026-12-16T10:57:44.1889144Z hint:
+2026-12-16T10:57:44.1897839Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T10:57:44.1905647Z hint:
+2026-12-16T10:57:44.1906868Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T10:57:44.1909268Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T10:57:44.1913384Z hint:
+2026-12-16T10:57:44.1914836Z hint: 	git branch -m <name>
+2026-12-16T10:57:44.1915946Z hint:
+2026-12-16T10:57:44.1919024Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T10:57:44.1943214Z Initialized empty Git repository in /home/runner/work/bookstore-testing-project/bookstore-testing-project/.git/
+2026-12-16T10:57:44.1950004Z [command]/usr/bin/git remote add origin https://github.com/yamanarslan/bookstore-testing-project
+2026-12-16T10:57:44.1953215Z ##[endgroup]
+2026-12-16T10:57:44.1954581Z ##[group]Disabling automatic garbage collection
+2026-12-16T10:57:44.1956206Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T10:57:44.1999671Z ##[endgroup]
+2026-12-16T10:57:44.2001580Z ##[group]Setting up auth
+2026-12-16T10:57:44.2003075Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T10:57:44.2063677Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T10:57:44.2535336Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T10:57:44.2569202Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T10:57:44.2808609Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T10:57:44.2841301Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T10:57:44.3075434Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T10:57:44.3114549Z ##[endgroup]
+2026-12-16T10:57:44.3117419Z ##[group]Fetching the repository
+2026-12-16T10:57:44.3123272Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ee1108e0e001b7c75600eea8d8bd157f9b5257b1:refs/remotes/origin/main
+2026-12-16T10:57:44.7214375Z From https://github.com/yamanarslan/bookstore-testing-project
+2026-12-16T10:57:44.7295557Z  * [new ref]         ee1108e0e001b7c75600eea8d8bd157f9b5257b1 -> origin/main
+2026-12-16T10:57:44.7300124Z ##[endgroup]
+2026-12-16T10:57:44.7300475Z ##[group]Determining the checkout info
+2026-12-16T10:57:44.7300817Z ##[endgroup]
+2026-12-16T10:57:44.7301053Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T10:57:44.7301704Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T10:57:44.7303096Z ##[group]Checking out the ref
+2026-12-16T10:57:44.7306316Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-16T10:57:44.7383845Z Switched to a new branch 'main'
+2026-12-16T10:57:44.7390880Z branch 'main' set up to track 'origin/main'.
+2026-12-16T10:57:44.7403194Z ##[endgroup]
+2026-12-16T10:57:44.7433174Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T10:57:44.7455328Z ee1108e0e001b7c75600eea8d8bd157f9b5257b1
+2026-12-16T10:57:44.7672016Z ##[group]Run actions/setup-python@v5
+2026-12-16T10:57:44.7672344Z with:
+2026-12-16T10:57:44.7672473Z   python-version: 3.12
+2026-12-16T10:57:44.7672609Z   check-latest: false
+2026-12-16T10:57:44.7673962Z   token: ***
+2026-12-16T10:57:44.7674093Z   update-environment: true
+2026-12-16T10:57:44.7674243Z   allow-prereleases: false
+2026-12-16T10:57:44.7674382Z   freethreaded: false
+2026-12-16T10:57:44.7674514Z ##[endgroup]
+2026-12-16T10:57:44.8831686Z ##[group]Installed versions
+2026-12-16T10:57:44.9482120Z (node:1999) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T10:57:44.9482775Z Successfully set up CPython (3.12.16)
+2026-12-16T10:57:44.9483491Z ##[endgroup]
+2026-12-16T10:57:44.9483916Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T10:57:44.9692402Z ##[group]Run python -m pip install -r requirements.txt
+2026-12-16T10:57:44.9692869Z [36;1mpython -m pip install -r requirements.txt[0m
+2026-12-16T10:57:44.9819392Z shell: /usr/bin/bash -e {0}
+2026-12-16T10:57:44.9819588Z env:
+2026-12-16T10:57:44.9819775Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:44.9820036Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-16T10:57:44.9820281Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:44.9820505Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:44.9820728Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:44.9820944Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-16T10:57:44.9821129Z ##[endgroup]
+2026-12-16T10:57:47.4450834Z Collecting pytest<9,>=8 (from -r requirements.txt (line 1))
+2026-12-16T10:57:47.4945069Z   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+2026-12-16T10:57:47.5143948Z Collecting pytest-cov<8,>=5 (from -r requirements.txt (line 2))
+2026-12-16T10:57:47.5259444Z   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+2026-12-16T10:57:47.8715703Z Collecting hypothesis<7,>=6 (from -r requirements.txt (line 3))
+2026-12-16T10:57:47.8831569Z   Downloading hypothesis-6.177.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+2026-12-16T10:57:47.9022522Z Collecting iniconfig>=1 (from pytest<9,>=8->-r requirements.txt (line 1))
+2026-12-16T10:57:47.9138664Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-16T10:57:47.9327246Z Collecting packaging>=20 (from pytest<9,>=8->-r requirements.txt (line 1))
+2026-12-16T10:57:47.9446072Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-16T10:57:47.9609161Z Collecting pluggy<2,>=1.5 (from pytest<9,>=8->-r requirements.txt (line 1))
+2026-12-16T10:57:47.9721779Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-16T10:57:47.9921960Z Collecting pygments>=2.7.2 (from pytest<9,>=8->-r requirements.txt (line 1))
+2026-12-16T10:57:48.0040567Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-16T10:57:48.2798058Z Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov<8,>=5->-r requirements.txt (line 2))
+2026-12-16T10:57:48.2922042Z   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+2026-12-16T10:57:48.3121229Z Collecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis<7,>=6->-r requirements.txt (line 3))
+2026-12-16T10:57:48.3237066Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+2026-12-16T10:57:48.3401880Z Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+2026-12-16T10:57:48.3817316Z Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+2026-12-16T10:57:48.3961543Z Downloading hypothesis-6.177.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+2026-12-16T10:57:48.4435630Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 33.4 MB/s  0:00:00
+2026-12-16T10:57:48.4549519Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-16T10:57:48.4733044Z Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+2026-12-16T10:57:48.4892444Z Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+2026-12-16T10:57:48.5063190Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-16T10:57:48.5201690Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-16T10:57:48.5358501Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-16T10:57:48.5546544Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 61.8 MB/s  0:00:00
+2026-12-16T10:57:48.7112737Z Installing collected packages: sortedcontainers, pygments, pluggy, packaging, iniconfig, hypothesis, coverage, pytest, pytest-cov
+2026-12-16T10:57:49.8105073Z 
+2026-12-16T10:57:49.8118443Z Successfully installed coverage-7.18.0 hypothesis-6.177.0 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.2 pytest-cov-7.1.0 sortedcontainers-2.4.0
+2026-12-16T10:57:49.8126151Z 
+2026-12-16T10:57:49.8126716Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-16T10:57:49.8127445Z [notice] To update, run: pip install --upgrade pip
+2026-12-16T10:57:49.9401281Z ##[group]Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+2026-12-16T10:57:49.9401698Z [36;1mpython -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml[0m
+2026-12-16T10:57:49.9429687Z shell: /usr/bin/bash -e {0}
+2026-12-16T10:57:49.9429851Z env:
+2026-12-16T10:57:49.9430021Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:49.9430285Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-16T10:57:49.9430535Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:49.9430761Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:49.9430976Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:49.9431191Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-16T10:57:49.9431389Z ##[endgroup]
+2026-12-16T10:57:51.1285660Z ============================= test session starts ==============================
+2026-12-16T10:57:51.1286211Z platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+2026-12-16T10:57:51.1286679Z cachedir: .pytest_cache
+2026-12-16T10:57:51.1287196Z hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True, suppress_health_check=(HealthCheck.too_slow,)
+2026-12-16T10:57:51.1287862Z rootdir: /home/runner/work/bookstore-testing-project/bookstore-testing-project
+2026-12-16T10:57:51.1288252Z configfile: pyproject.toml
+2026-12-16T10:57:51.1288475Z testpaths: tests
+2026-12-16T10:57:51.1288694Z plugins: cov-7.1.0, hypothesis-6.177.0
+2026-12-16T10:57:51.2943074Z collecting ... collected 129 items
+2026-12-16T10:57:51.2943545Z 
+2026-12-16T10:57:52.0687310Z tests/test_load.py::test_seeded_10000_operation_consistency PASSED       [  0%]
+2026-12-16T10:57:52.0698488Z tests/test_orders_flags.py::test_place_forwards_coupon PASSED            [  1%]
+2026-12-16T10:57:52.0706973Z tests/test_orders_flags.py::test_place_forwards_express PASSED           [  2%]
+2026-12-16T10:57:52.0714604Z tests/test_orders_flags.py::test_place_forwards_coupon_and_express PASSED [  3%]
+2026-12-16T10:57:52.0722178Z tests/test_orders_flags.py::test_place_forwards_premium PASSED           [  3%]
+2026-12-16T10:57:52.0731233Z tests/test_orders_flags.py::test_place_uses_original_subtotal_for_free_shipping PASSED [  4%]
+2026-12-16T10:57:52.0746906Z tests/test_orders_lifecycle.py::test_T1_placed_ship_becomes_shipped_stock_unchanged PASSED [  5%]
+2026-12-16T10:57:52.0752056Z tests/test_orders_lifecycle.py::test_T2_placed_cancel_becomes_cancelled_stock_restored PASSED [  6%]
+2026-12-16T10:57:52.0760220Z tests/test_orders_lifecycle.py::test_transitions_keep_stored_total PASSED [  6%]
+2026-12-16T10:57:52.0770517Z tests/test_orders_lifecycle.py::test_T3_shipped_ship_rejected PASSED     [  7%]
+2026-12-16T10:57:52.0779563Z tests/test_orders_lifecycle.py::test_T4_shipped_cancel_rejected PASSED   [  8%]
+2026-12-16T10:57:52.0788375Z tests/test_orders_lifecycle.py::test_T5_cancelled_ship_rejected PASSED   [  9%]
+2026-12-16T10:57:52.0797141Z tests/test_orders_lifecycle.py::test_T6_cancelled_cancel_rejected_stock_restored_once PASSED [ 10%]
+2026-12-16T10:57:52.0805874Z tests/test_orders_lifecycle.py::test_T7_unknown_order_raises_key_error[ship] PASSED [ 10%]
+2026-12-16T10:57:52.0815698Z tests/test_orders_lifecycle.py::test_T7_unknown_order_raises_key_error[cancel] PASSED [ 11%]
+2026-12-16T10:57:52.0824013Z tests/test_orders_lifecycle.py::test_T7_empty_store_unknown_order_raises_key_error[ship] PASSED [ 12%]
+2026-12-16T10:57:52.0831774Z tests/test_orders_lifecycle.py::test_T7_empty_store_unknown_order_raises_key_error[cancel] PASSED [ 13%]
+2026-12-16T10:57:52.0840693Z tests/test_orders_lifecycle.py::test_T8_order_id_cannot_be_reused_in_any_state[placed] PASSED [ 13%]
+2026-12-16T10:57:52.0849824Z tests/test_orders_lifecycle.py::test_T8_order_id_cannot_be_reused_in_any_state[shipped] PASSED [ 14%]
+2026-12-16T10:57:52.0859340Z tests/test_orders_lifecycle.py::test_T8_order_id_cannot_be_reused_in_any_state[cancelled] PASSED [ 15%]
+2026-12-16T10:57:52.0868388Z tests/test_orders_lifecycle.py::test_cancel_restores_only_its_own_quantity PASSED [ 16%]
+2026-12-16T10:57:52.0876382Z tests/test_orders_lifecycle.py::test_cancelled_stock_can_be_ordered_again PASSED [ 17%]
+2026-12-16T10:57:52.0885082Z tests/test_orders_lifecycle.py::test_shipping_one_order_does_not_affect_another PASSED [ 17%]
+2026-12-16T10:57:52.0892339Z tests/test_orders_place.py::test_place_valid_order_updates_stock_total_and_status PASSED [ 18%]
+2026-12-16T10:57:52.0901550Z tests/test_orders_place.py::test_place_stores_total_calculated_with_flags PASSED [ 19%]
+2026-12-16T10:57:52.0908902Z tests/test_orders_place.py::test_place_does_not_affect_other_skus PASSED [ 20%]
+2026-12-16T10:57:52.0916112Z tests/test_orders_place.py::test_constructor_copies_initial_stock PASSED [ 20%]
+2026-12-16T10:57:52.0929347Z tests/test_orders_place.py::test_place_quantity_within_stock[1-9] PASSED [ 21%]
+2026-12-16T10:57:52.0936131Z tests/test_orders_place.py::test_place_quantity_within_stock[9-1] PASSED [ 22%]
+2026-12-16T10:57:52.0944278Z tests/test_orders_place.py::test_place_quantity_within_stock[10-0] PASSED [ 23%]
+2026-12-16T10:57:52.0965457Z tests/test_orders_place.py::test_place_exactly_last_unit PASSED          [ 24%]
+2026-12-16T10:57:52.0985513Z tests/test_orders_place.py::test_place_insufficient_stock_rejected[A-11] PASSED [ 24%]
+2026-12-16T10:57:52.0995829Z tests/test_orders_place.py::test_place_insufficient_stock_rejected[A-100] PASSED [ 25%]
+2026-12-16T10:57:52.0996733Z tests/test_orders_place.py::test_place_insufficient_stock_rejected[B-2] PASSED [ 26%]
+2026-12-16T10:57:52.0998851Z tests/test_orders_place.py::test_place_insufficient_stock_rejected[Z-1] PASSED [ 27%]
+2026-12-16T10:57:52.1007407Z tests/test_orders_place.py::test_place_non_positive_quantity_rejected[0] PASSED [ 27%]
+2026-12-16T10:57:52.1015334Z tests/test_orders_place.py::test_place_non_positive_quantity_rejected[-1] PASSED [ 28%]
+2026-12-16T10:57:52.1023171Z tests/test_orders_place.py::test_place_non_positive_quantity_rejected[-5] PASSED [ 29%]
+2026-12-16T10:57:52.1030983Z tests/test_orders_place.py::test_place_non_positive_unit_price_rejected[0] PASSED [ 30%]
+2026-12-16T10:57:52.1038907Z tests/test_orders_place.py::test_place_non_positive_unit_price_rejected[-1] PASSED [ 31%]
+2026-12-16T10:57:52.1046674Z tests/test_orders_place.py::test_place_non_positive_unit_price_rejected[-2000] PASSED [ 31%]
+2026-12-16T10:57:52.1053766Z tests/test_orders_place.py::test_place_minimum_valid_unit_price PASSED   [ 32%]
+2026-12-16T10:57:52.1061136Z tests/test_orders_place.py::test_place_unknown_sku_rejected PASSED       [ 33%]
+2026-12-16T10:57:52.1068906Z tests/test_orders_place.py::test_place_duplicate_order_id_rejected PASSED [ 34%]
+2026-12-16T10:57:52.1076620Z tests/test_orders_place.py::test_place_duplicate_id_rejected_even_for_other_sku PASSED [ 34%]
+2026-12-16T10:57:52.1085407Z tests/test_orders_place.py::test_failed_order_does_not_block_later_valid_order PASSED [ 35%]
+2026-12-16T10:57:52.1093462Z tests/test_pricing_discount.py::test_discount_negative_subtotal_raises[False-False--1] PASSED [ 36%]
+2026-12-16T10:57:52.1101450Z tests/test_pricing_discount.py::test_discount_negative_subtotal_raises[False-False--10000] PASSED [ 37%]
+2026-12-16T10:57:52.1109462Z tests/test_pricing_discount.py::test_discount_negative_subtotal_raises[False-True--1] PASSED [ 37%]
+2026-12-16T10:57:52.1117519Z tests/test_pricing_discount.py::test_discount_negative_subtotal_raises[False-True--10000] PASSED [ 38%]
+2026-12-16T10:57:52.1125357Z tests/test_pricing_discount.py::test_discount_negative_subtotal_raises[True-False--1] PASSED [ 39%]
+2026-12-16T10:57:52.1135920Z tests/test_pricing_discount.py::test_discount_negative_subtotal_raises[True-False--10000] PASSED [ 40%]
+2026-12-16T10:57:52.1143586Z tests/test_pricing_discount.py::test_discount_negative_subtotal_raises[True-True--1] PASSED [ 41%]
+2026-12-16T10:57:52.1152087Z tests/test_pricing_discount.py::test_discount_negative_subtotal_raises[True-True--10000] PASSED [ 41%]
+2026-12-16T10:57:52.1159744Z tests/test_pricing_discount.py::test_discount_zero_subtotal_is_valid[False-False-0] PASSED [ 42%]
+2026-12-16T10:57:52.1167737Z tests/test_pricing_discount.py::test_discount_zero_subtotal_is_valid[False-True-5] PASSED [ 43%]
+2026-12-16T10:57:52.1175317Z tests/test_pricing_discount.py::test_discount_zero_subtotal_is_valid[True-False-10] PASSED [ 44%]
+2026-12-16T10:57:52.1182925Z tests/test_pricing_discount.py::test_discount_zero_subtotal_is_valid[True-True-10] PASSED [ 44%]
+2026-12-16T10:57:52.1191304Z tests/test_pricing_discount.py::test_discount_complete_decision_table[DR1] PASSED [ 45%]
+2026-12-16T10:57:52.1200243Z tests/test_pricing_discount.py::test_discount_complete_decision_table[DR2] PASSED [ 46%]
+2026-12-16T10:57:52.1207631Z tests/test_pricing_discount.py::test_discount_complete_decision_table[DR3] PASSED [ 47%]
+2026-12-16T10:57:52.1215315Z tests/test_pricing_discount.py::test_discount_complete_decision_table[DR4] PASSED [ 48%]
+2026-12-16T10:57:52.1222958Z tests/test_pricing_discount.py::test_discount_complete_decision_table[DR5] PASSED [ 48%]
+2026-12-16T10:57:52.1230768Z tests/test_pricing_discount.py::test_discount_complete_decision_table[DR6] PASSED [ 49%]
+2026-12-16T10:57:52.1238518Z tests/test_pricing_discount.py::test_discount_complete_decision_table[DR7] PASSED [ 50%]
+2026-12-16T10:57:52.1246289Z tests/test_pricing_discount.py::test_discount_complete_decision_table[DR8] PASSED [ 51%]
+2026-12-16T10:57:52.1253379Z tests/test_pricing_discount.py::test_premium_discount_threshold_boundaries[1-10] PASSED [ 51%]
+2026-12-16T10:57:52.1260253Z tests/test_pricing_discount.py::test_premium_discount_threshold_boundaries[9999-10] PASSED [ 52%]
+2026-12-16T10:57:52.1267211Z tests/test_pricing_discount.py::test_premium_discount_threshold_boundaries[10000-15] PASSED [ 53%]
+2026-12-16T10:57:52.1273937Z tests/test_pricing_discount.py::test_premium_discount_threshold_boundaries[10001-15] PASSED [ 54%]
+2026-12-16T10:57:52.1280842Z tests/test_pricing_discount.py::test_premium_discount_threshold_boundaries[1000000-15] PASSED [ 55%]
+2026-12-16T10:57:52.1287514Z tests/test_pricing_discount.py::test_non_premium_rate_independent_of_threshold[0] PASSED [ 55%]
+2026-12-16T10:57:52.1293879Z tests/test_pricing_discount.py::test_non_premium_rate_independent_of_threshold[9999] PASSED [ 56%]
+2026-12-16T10:57:52.1300378Z tests/test_pricing_discount.py::test_non_premium_rate_independent_of_threshold[10000] PASSED [ 57%]
+2026-12-16T10:57:52.1306913Z tests/test_pricing_discount.py::test_non_premium_rate_independent_of_threshold[10001] PASSED [ 58%]
+2026-12-16T10:57:52.1313262Z tests/test_pricing_discount.py::test_non_premium_rate_independent_of_threshold[20000] PASSED [ 58%]
+2026-12-16T10:57:52.1320343Z tests/test_pricing_discount.py::test_premium_and_coupon_do_not_stack[9999-10] PASSED [ 59%]
+2026-12-16T10:57:52.1328560Z tests/test_pricing_discount.py::test_premium_and_coupon_do_not_stack[10000-15] PASSED [ 60%]
+2026-12-16T10:57:52.1336361Z tests/test_pricing_shipping.py::test_shipping_negative_subtotal_raises[False-False--1] PASSED [ 61%]
+2026-12-16T10:57:52.1343627Z tests/test_pricing_shipping.py::test_shipping_negative_subtotal_raises[False-False--15000] PASSED [ 62%]
+2026-12-16T10:57:52.1350878Z tests/test_pricing_shipping.py::test_shipping_negative_subtotal_raises[False-True--1] PASSED [ 62%]
+2026-12-16T10:57:52.1358214Z tests/test_pricing_shipping.py::test_shipping_negative_subtotal_raises[False-True--15000] PASSED [ 63%]
+2026-12-16T10:57:52.1365621Z tests/test_pricing_shipping.py::test_shipping_negative_subtotal_raises[True-False--1] PASSED [ 64%]
+2026-12-16T10:57:52.1372761Z tests/test_pricing_shipping.py::test_shipping_negative_subtotal_raises[True-False--15000] PASSED [ 65%]
+2026-12-16T10:57:52.1380128Z tests/test_pricing_shipping.py::test_shipping_negative_subtotal_raises[True-True--1] PASSED [ 65%]
+2026-12-16T10:57:52.1387592Z tests/test_pricing_shipping.py::test_shipping_negative_subtotal_raises[True-True--15000] PASSED [ 66%]
+2026-12-16T10:57:52.1395229Z tests/test_pricing_shipping.py::test_shipping_zero_subtotal_is_valid[False-False-1000] PASSED [ 67%]
+2026-12-16T10:57:52.1402221Z tests/test_pricing_shipping.py::test_shipping_zero_subtotal_is_valid[False-True-1500] PASSED [ 68%]
+2026-12-16T10:57:52.1409456Z tests/test_pricing_shipping.py::test_shipping_zero_subtotal_is_valid[True-False-500] PASSED [ 68%]
+2026-12-16T10:57:52.1416670Z tests/test_pricing_shipping.py::test_shipping_zero_subtotal_is_valid[True-True-500] PASSED [ 69%]
+2026-12-16T10:57:52.1424358Z tests/test_pricing_shipping.py::test_shipping_complete_decision_table[SR1] PASSED [ 70%]
+2026-12-16T10:57:52.1432007Z tests/test_pricing_shipping.py::test_shipping_complete_decision_table[SR2] PASSED [ 71%]
+2026-12-16T10:57:52.1439769Z tests/test_pricing_shipping.py::test_shipping_complete_decision_table[SR3] PASSED [ 72%]
+2026-12-16T10:57:52.1447446Z tests/test_pricing_shipping.py::test_shipping_complete_decision_table[SR4] PASSED [ 72%]
+2026-12-16T10:57:52.1455087Z tests/test_pricing_shipping.py::test_shipping_complete_decision_table[SR5] PASSED [ 73%]
+2026-12-16T10:57:52.1462631Z tests/test_pricing_shipping.py::test_shipping_complete_decision_table[SR6] PASSED [ 74%]
+2026-12-16T10:57:52.1470318Z tests/test_pricing_shipping.py::test_shipping_complete_decision_table[SR7] PASSED [ 75%]
+2026-12-16T10:57:52.1478018Z tests/test_pricing_shipping.py::test_shipping_complete_decision_table[SR8] PASSED [ 75%]
+2026-12-16T10:57:52.1484694Z tests/test_pricing_shipping.py::test_free_shipping_threshold_boundaries[1-1000] PASSED [ 76%]
+2026-12-16T10:57:52.1492536Z tests/test_pricing_shipping.py::test_free_shipping_threshold_boundaries[14999-1000] PASSED [ 77%]
+2026-12-16T10:57:52.1499307Z tests/test_pricing_shipping.py::test_free_shipping_threshold_boundaries[15000-0] PASSED [ 78%]
+2026-12-16T10:57:52.1506114Z tests/test_pricing_shipping.py::test_free_shipping_threshold_boundaries[15001-0] PASSED [ 79%]
+2026-12-16T10:57:52.1512589Z tests/test_pricing_shipping.py::test_premium_express_uses_premium_rate_or_free[14999] PASSED [ 79%]
+2026-12-16T10:57:52.1520436Z tests/test_pricing_shipping.py::test_premium_express_uses_premium_rate_or_free[15000] PASSED [ 80%]
+2026-12-16T10:57:52.1526952Z tests/test_pricing_total.py::test_total_negative_subtotal_raises PASSED  [ 81%]
+2026-12-16T10:57:52.1534497Z tests/test_pricing_total.py::test_total_zero_subtotal[False-False-False-1000] PASSED [ 82%]
+2026-12-16T10:57:52.1541935Z tests/test_pricing_total.py::test_total_zero_subtotal[False-False-True-1500] PASSED [ 82%]
+2026-12-16T10:57:52.1549431Z tests/test_pricing_total.py::test_total_zero_subtotal[True-False-False-500] PASSED [ 83%]
+2026-12-16T10:57:52.1557207Z tests/test_pricing_total.py::test_total_formula[5000-False-False-False-6000] PASSED [ 84%]
+2026-12-16T10:57:52.1564746Z tests/test_pricing_total.py::test_total_formula[5000-False-False-True-6500] PASSED [ 85%]
+2026-12-16T10:57:52.1572347Z tests/test_pricing_total.py::test_total_formula[5000-False-True-False-5750] PASSED [ 86%]
+2026-12-16T10:57:52.1580230Z tests/test_pricing_total.py::test_total_formula[9999-True-False-False-9500] PASSED [ 86%]
+2026-12-16T10:57:52.1587989Z tests/test_pricing_total.py::test_total_formula[10000-True-False-False-9000] PASSED [ 87%]
+2026-12-16T10:57:52.1595533Z tests/test_pricing_total.py::test_total_formula[15000-True-False-False-12750] PASSED [ 88%]
+2026-12-16T10:57:52.1602984Z tests/test_pricing_total.py::test_total_formula[15000-False-True-True-14250] PASSED [ 89%]
+2026-12-16T10:57:52.1610559Z tests/test_pricing_total.py::test_discount_amount_rounded_down[999-False-True-49] PASSED [ 89%]
+2026-12-16T10:57:52.1618071Z tests/test_pricing_total.py::test_discount_amount_rounded_down[9999-True-False-999] PASSED [ 90%]
+2026-12-16T10:57:52.1625406Z tests/test_pricing_total.py::test_discount_amount_rounded_down[10001-True-False-1500] PASSED [ 91%]
+2026-12-16T10:57:52.1632617Z tests/test_pricing_total.py::test_discount_amount_rounded_down[19-False-True-0] PASSED [ 92%]
+2026-12-16T10:57:52.1640491Z tests/test_pricing_total.py::test_shipping_based_on_original_subtotal[16000-True-False-13600] PASSED [ 93%]
+2026-12-16T10:57:52.1649244Z tests/test_pricing_total.py::test_shipping_based_on_original_subtotal[15000-False-True-14250] PASSED [ 93%]
+2026-12-16T10:57:52.2786566Z tests/test_properties.py::test_discount_rate_matches_requirements PASSED [ 94%]
+2026-12-16T10:57:52.3649413Z tests/test_properties.py::test_shipping_fee_matches_requirements PASSED  [ 95%]
+2026-12-16T10:57:52.4586632Z tests/test_properties.py::test_order_total_matches_integer_formula PASSED [ 96%]
+2026-12-16T10:57:52.5631654Z tests/test_properties.py::test_order_total_is_bounded PASSED             [ 96%]
+2026-12-16T10:57:52.6629273Z tests/test_properties.py::test_negative_subtotals_raise_value_error PASSED [ 97%]
+2026-12-16T10:57:54.8385731Z tests/test_properties.py::TestBookstoreMachine::runTest PASSED           [ 98%]
+2026-12-16T10:57:54.8394835Z tests/test_starter.py::test_standard_shipping PASSED                     [ 99%]
+2026-12-16T10:57:54.9686853Z tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+2026-12-16T10:57:54.9687668Z 
+2026-12-16T10:57:54.9688006Z ================================ tests coverage ================================
+2026-12-16T10:57:54.9688506Z _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+2026-12-16T10:57:54.9688851Z 
+2026-12-16T10:57:54.9689080Z Name                    Stmts   Miss Branch BrPart  Cover   Missing
+2026-12-16T10:57:54.9689506Z -------------------------------------------------------------------
+2026-12-16T10:57:54.9689971Z bookstore/__init__.py       0      0      0      0   100%
+2026-12-16T10:57:54.9690395Z bookstore/orders.py        27      0     10      0   100%
+2026-12-16T10:57:54.9690810Z bookstore/pricing.py       23      0     16      0   100%
+2026-12-16T10:57:54.9691231Z -------------------------------------------------------------------
+2026-12-16T10:57:54.9691640Z TOTAL                      50      0     26      0   100%
+2026-12-16T10:57:54.9692038Z Coverage XML written to file coverage.xml
+2026-12-16T10:57:54.9692442Z ============================= 129 passed in 4.44s ==============================
+2026-12-16T10:57:55.0108547Z ##[group]Run actions/upload-artifact@v4
+2026-12-16T10:57:55.0108713Z with:
+2026-12-16T10:57:55.0108856Z   name: coverage
+2026-12-16T10:57:55.0108972Z   path: coverage.xml
+2026-12-16T10:57:55.0109099Z   if-no-files-found: warn
+2026-12-16T10:57:55.0109236Z   compression-level: 6
+2026-12-16T10:57:55.0109367Z   overwrite: false
+2026-12-16T10:57:55.0109498Z   include-hidden-files: false
+2026-12-16T10:57:55.0109633Z env:
+2026-12-16T10:57:55.0109790Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:55.0110033Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-16T10:57:55.0110263Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:55.0110474Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:55.0110832Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T10:57:55.0111045Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-16T10:57:55.0111262Z ##[endgroup]
+2026-12-16T10:57:55.1295637Z (node:2036) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T10:57:55.1305879Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T10:57:55.1376148Z With the provided path, there will be 1 file uploaded
+2026-12-16T10:57:55.1406212Z Artifact name is valid!
+2026-12-16T10:57:55.1418922Z Root directory input is valid!
+2026-12-16T10:57:55.4525602Z Beginning upload of artifact content to blob storage
+2026-12-16T10:57:55.4693714Z (node:2036) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T10:57:55.6236294Z Uploaded bytes 725
+2026-12-16T10:57:55.6673461Z Finished uploading artifact content to blob storage!
+2026-12-16T10:57:55.6674267Z SHA256 digest of uploaded artifact zip is 1dbcf8f856530a7c0e0558a71dbeaf78439ecdbe8114a52dce27db0581e16bb8
+2026-12-16T10:57:55.6674707Z Finalizing artifact upload
+2026-12-16T10:57:56.0525913Z Artifact coverage.zip successfully finalized. Artifact ID 16991170564
+2026-12-16T10:57:56.0531388Z Artifact coverage has been successfully uploaded! Final size is 725 bytes. Artifact ID is 16991170564
+2026-12-16T10:57:56.0532311Z Artifact download URL: https://github.com/yamanarslan/bookstore-testing-project/actions/runs/49780465283/artifacts/16991170564
+2026-12-16T10:57:56.0697935Z Post job cleanup.
+2026-12-16T10:57:56.1531046Z (node:2051) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T10:57:56.1531867Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T10:57:56.1737050Z Post job cleanup.
+2026-12-16T10:57:56.2465909Z [command]/usr/bin/git version
+2026-12-16T10:57:56.2507201Z git version 2.56.1
+2026-12-16T10:57:56.2590784Z Temporarily overriding HOME='/home/runner/work/_temp/9cbc5220-99e1-4fd4-acf5-7f8208187a49' before making global git config changes
+2026-12-16T10:57:56.2611088Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T10:57:56.2635557Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bookstore-testing-project/bookstore-testing-project
+2026-12-16T10:57:56.2691322Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T10:57:56.2744629Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T10:57:56.3386180Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T10:57:56.3440966Z http.https://github.com/.extraheader
+2026-12-16T10:57:56.3488742Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T10:57:56.3611981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T10:57:56.4055679Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T10:57:56.4095776Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T10:57:56.4500001Z Cleaning up orphan processes
+2026-12-16T10:57:56.4734733Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

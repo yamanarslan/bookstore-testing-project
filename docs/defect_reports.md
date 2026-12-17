@@ -57,7 +57,7 @@ to a scratch copy and the suite re-run (`evidence/02_defects/isolation_check.txt
 | Field | Value |
 |---|---|
 | Requirement | O3/O4 – "Only PLACED orders can be shipped or cancelled … SHIPPED and CANCELLED are terminal states. Invalid transitions raise ValueError and must not change state or inventory." |
-| Location | `bookstore/orders.py`, `cancel`, line 31: `if order['status'] == 'CANCELLED':` (only one terminal state is checked) |
+| Location | `bookstore/orders.py`, `cancel`, line 30 (original revision `9191340`): `if order['status'] == 'CANCELLED':` (only one terminal state is checked) |
 | Reproducing test | `test_T4_shipped_cancel_rejected` (state-transition table row T4) (1) |
 | Input | place `O1` (3 × A, stock 10 → 7), `ship('O1')`, then `cancel('O1')` |
 | Expected | `ValueError`; status stays `SHIPPED`; `stock['A'] == 7` |

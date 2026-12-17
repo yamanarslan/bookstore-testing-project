@@ -87,7 +87,7 @@ test at 5,000) would not have detected it.
 |---|---|---|
 | Original code, starter suite | #2 | green: the starter tests did not reveal any defect |
 | Original code, expanded suite | #1, #3 | 10 failed: the defects were visible on every push |
-| Fix PRs D1 → D2 → D3 | #5–#12 | failures fell 10 → 4 → 1 → 0, each PR checked before merge |
+| Fix PRs D1 → D2 → D3 | #1, #3 (original), then #5–#12 | failures fell 10 → 4 → 1 → 0: 10 on the original code (#1, #3), 4 after D1 (#5), 1 after D2 (#8), 0 after D3 (#11); each PR checked before merge |
 | Coverage, mutation and week-3 PRs | #13–#19 | 117 → 129 tests stayed green: new tests and tooling did not break anything |
 | Injected regression | #20 | caught within one push (21 s run) and pointed at the failing requirement |
 | Python matrix | #22, #23 | the same suite passes on 3.11, 3.12 and 3.13 |

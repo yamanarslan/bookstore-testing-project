@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=LR; dpi=220; bgcolor="white";
+  node [fontname="Liberation Serif", fontsize=13, shape=box, style="rounded", penwidth=1.2];
+  edge [fontname="Liberation Serif", fontsize=11, penwidth=1.1];
+  start [shape=point, width=0.12];
+  NONE [label="NONE\n(order ID unknown)"];
+  PLACED [label="PLACED"];
+  SHIPPED [label="SHIPPED\n(terminal)", peripheries=2];
+  CANCELLED [label="CANCELLED\n(terminal)", peripheries=2];
+  start -> NONE;
+  NONE -> PLACED [label="T0: place (valid)\nstock -= qty"];
+  NONE -> NONE [label="T0x: place (invalid) → ValueError\nT7: ship/cancel → KeyError"];
+  PLACED -> SHIPPED [label="T1: ship\nstock unchanged"];
+  PLACED -> CANCELLED [label="T2: cancel\nstock += qty"];
+  SHIPPED -> SHIPPED [label="T3: ship, T4: cancel\n→ ValueError, no change"];
+  CANCELLED -> CANCELLED [label="T5: ship, T6: cancel\n→ ValueError, no change"];
+}

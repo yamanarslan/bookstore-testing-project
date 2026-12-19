@@ -1,0 +1,9 @@
+{
+  "_help": "Team decisions used by build_report.js. Edit, then run ./build.sh.",
+  "contribution_intro": "The work was divided into weekly blocks and each member carried out his own blocks. The commit history in the repository records each member's commits under his own GitHub account.",
+  "contribution": [
+    ["Şekip Yaman Arslan (230316005)", "repository and baseline; test design (partitions, boundary values, decision tables, state-transition table) and the 117-case expanded suite with traceability; defect reports, GitHub issues and fix pull requests; coverage analysis; CI runs, workflow analysis and the Python matrix; results dashboard; report assembly"],
+    ["Umut Şahin (220316051)", "mutation experiment rounds 1 and 2 and the mutmut cross-check; targeted flag tests; Hypothesis property and stateful tests; load and consistency test; flaky-test demonstration; consistency check of all figures; conclusion draft"],
+    ["Both", "final reading of the report and preparation of the submission package"]
+  ]
+}

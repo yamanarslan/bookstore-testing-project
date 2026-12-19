@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+fig/fig_coverage.png
+fig/fig_mutation.png
+fig/fig_ci.png
+fig/fig_state.png
+pass1.*

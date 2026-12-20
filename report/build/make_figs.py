@@ -64,7 +64,9 @@ fig.tight_layout(); fig.savefig("fig/fig_mutation.png")
 # Figure: CI failing tests along the project
 runs = {r["run_number"]: r for r in json.load(open(R + "evidence/05_ci/ci_runs.json"))}
 def failing(n):
-    s = runs[n]["jobs"][0]["summary"] or ""
+    s = runs[n]["jobs"][0]["summary"]
+    if not s:
+        raise ValueError(f"Missing test summary for CI run #{n}. Check the exported job logs.")
     m = re.match(r"(\d+) failed", s); return int(m.group(1)) if m else 0
 sel = [(1, "original code,\nexpanded suite"), (5, "PR #4\nfix D1"), (8, "PR #5\nfix D2"), (11, "PR #6\nfix D3"),
        (19, "main,\n129 tests"), (20, "injected\nfault"), (21, "fault\nreverted"), (22, "Python\n3.11–3.13")]

@@ -27,8 +27,8 @@ Per file:
 | C0 / C1 | 15 / 23 | 8 / 16 | 15 / 27 | 3 / 10 |
 | C2 | 23 / 23 | 16 / 16 | 27 / 27 | 10 / 10 |
 
-C0 and C1 are identical because the three corrections changed operators only, not the
-number of statements or branch points.
+C0 and C1 are identical because the three corrections changed only the conditions of existing
+`if` statements, not the number of statements or branch points.
 
 ## Statements and branch outcomes missed by the starter suite, and the tests that now cover them
 
@@ -54,13 +54,14 @@ true (or, for `ship`/`cancel`, a method never called).
 
 No coverage-only "targeted" tests were needed: the design-derived suite (decision tables
 and state-transition table) already reaches every statement and branch outcome. This is
-expected, because each rule of a complete decision table forces a different `return`.
+expected, because the complete decision tables reach every `return` and the state × event table
+exercises `ship` and `cancel` fully.
 
 ## Remaining gaps (what 100 % does not measure)
 
 * **Boundary values.** Branch coverage of `pricing.py:4` is satisfied by subtotals 9,999 and
   20,000; it does not require the on-point value 10,000. D1 (`>` instead of `>=`) is
-  invisible to coverage and was found only by boundary value analysis.
+  invisible to coverage and was found only by tests that use the boundary value 10,000.
 * **Executed is not checked.** In C0 the starter suite *executed* the defective lines
   `pricing.py:4` (D1) and `orders.py:14` (D2) and still passed: covered lines with no
   assertion on the boundary reveal nothing.

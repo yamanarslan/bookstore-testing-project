@@ -1,7 +1,7 @@
 # Git history of the submitted project
 
 The repository is private and the submitted ZIP does not contain the `.git` directory, so the
-commit history of `main` is listed here (oldest first, times in UTC+03:00).
+commit history of `main` up to `619314b` is listed here (oldest first, times in UTC+03:00).
 
 ## Commit IDs
 
@@ -59,6 +59,10 @@ dates and commit order are the same in both versions.
 | 44 | `80b41ec` | – | Şekip Yaman Arslan | 2026-12-20 19:55 | Merge pull request #15 from yamanarslan/final-submission |
 | 45 | `3163185` | – | Şekip Yaman Arslan | 2026-12-25 23:09 | Submission check: add commit history to the evidence, fix Figure 3 labels |
 | 46 | `f4e2807` | – | Şekip Yaman Arslan | 2026-12-25 23:10 | Merge pull request #16: Submission check |
+| 47 | `810d39a` | – | Şekip Yaman Arslan | 2026-12-26 00:03 | Include the original code and a script that reproduces the defects |
+| 48 | `cd86f3a` | – | Şekip Yaman Arslan | 2026-12-26 00:04 | Merge pull request #17: Original code and defect reproduction |
+| 49 | `cc0ab76` | – | Şekip Yaman Arslan | 2026-12-26 00:20 | Report: correct which tests killed M13 and M14 |
+| 50 | `619314b` | – | Şekip Yaman Arslan | 2026-12-26 00:21 | Merge pull request #18: Correct M13/M14 statement |
 
 Branch `ci-fault-demo` (kept unmerged; required CI runs #20 and #21):
 

@@ -143,7 +143,7 @@ add(table("Requirement identifiers used for traceability.", ["ID", "Requirement 
   ["O4", "SHIPPED and CANCELLED are terminal. An invalid transition raises `ValueError` without changing state or inventory; an unknown order ID raises `KeyError`."],
 ], [8, 92]));
 add(table("Environment and tools.", ["Item", "Version / setting"], [
-  ["Language", "Python 3.12.3 (local); CPython 3.11, 3.12, 3.13 in CI"],
+  ["Language", "Python 3.12 (3.12.3, 3.12.14 and 3.12.16) in the local runs; 3.11, 3.12 and 3.13 in CI"],
   ["Test framework", "pytest 8.4.2, pytest-cov 7.1.0, coverage.py 7.18.0"],
   ["Property-based testing", "Hypothesis 6.x (`derandomize=True`)"],
   ["Mutation testing", "own reproducible runner (`mutation/run_mutants.py`), mutmut 3.10.0"],
@@ -161,14 +161,14 @@ add(table("Baseline: starter suite on the original code.", ["Measure", "Result"]
   ["Tests", "2 passed, 0 failed"],
   ["Statement coverage", "30 / 50 = 60.0 %"],
   ["Branch coverage", "11 / 26 = 42.3 %"],
-  ["Combined figure reported by pytest-cov", "41 / 76 = 53.9 %"],
+  ["Combined figure reported by pytest-cov", "41 / 76 = 53.9 % (displayed as 54 %)"],
   ["CI (run #2, branch `baseline-original`)", "success"],
 ], [55, 45]));
 add(P("The baseline already shows the central lesson of the project: the starter suite passes on code that contains three defects. Statement and branch coverage are reported separately throughout; the single \"Cover\" column printed by pytest-cov combines statements and branch outcomes and is neither metric on its own."));
 
 // ---------------------------------------------------------------- 3 Test design
 add(h1("3. Systematic Test Design"));
-add(P("Test cases were derived from the requirements with four black-box techniques before the code was examined for defects. The full design, including every partition and rule, is in `docs/test_design.md`; this section summarises it."));
+add(P("Test cases were derived from the requirements with four black-box techniques [1], [2]: equivalence partitioning, boundary value analysis, decision tables and state-transition testing. Expected results come from the requirements only, never from the behaviour of the supplied code. The full design, including every partition and rule, is in `docs/test_design.md`; this section summarises it."));
 add(h2("3.1 Equivalence Partitions and Boundary Values"));
 add(table("Equivalence partitions and the boundary values tested.", ["Input", "Partitions (valid / invalid)", "Boundary values tested"], [
   ["Subtotal (discount, P1/P2)", "< 0 invalid; 0–9,999 valid; ≥ 10,000 valid", "−1, 0, 1, 9,999, 10,000, 10,001"],
@@ -207,7 +207,7 @@ add(table("Reduced shipping decision table.", ["Rule", "C1", "C2", "C3", "Fee", 
 add(h2("3.3 State-Transition Testing"));
 add(P("The order lifecycle has four states: NONE (order ID unknown), PLACED, SHIPPED and CANCELLED, of which the last two are terminal (Figure 1). Every cell of the state × event table was turned into a test (Table 9). Each invalid transition is checked both for the expected exception and for the absence of side effects, by comparing a deep snapshot of `stock` and `orders` taken before the call."));
 add(figure("fig/fig_state.png", "Order lifecycle state diagram. T8 (re-using an existing order ID in any state) is omitted for readability.", 600));
-add(table("State × event table and the corresponding tests (`tests/test_orders_lifecycle.py`).", ["ID", "State", "Event", "Next state", "Expected effect"], [
+add(table("State × event table (tests: T0 and T0x in `test_orders_place.py`, T1–T8 in `test_orders_lifecycle.py`).", ["ID", "State", "Event", "Next state", "Expected effect"], [
   ["T0", "NONE", "place (valid)", "PLACED", "stock −= quantity; total stored"],
   ["T0x", "NONE", "place (invalid)", "NONE", "`ValueError`; no change"],
   ["T1", "PLACED", "ship", "SHIPPED", "stock unchanged"],
@@ -222,7 +222,7 @@ add(table("State × event table and the corresponding tests (`tests/test_orders_
 
 // ---------------------------------------------------------------- 4 Implementation and traceability
 add(h1("4. Test Implementation and Traceability"));
-add(P("The design was implemented in pytest. A `shop` fixture creates a fresh `Bookstore` for every test, so no test depends on state left by another; lifecycle fixtures (`placed`, `shipped`, `cancelled`) build on it. Every test carries a `@pytest.mark.req(...)` marker naming the requirements it verifies, and a small pytest plugin (`tools/traceability.py`) generates the requirement → test matrix in `docs/traceability.md`. The starter tests were kept unchanged."));
+add(P("The design was implemented in pytest [5]. A `shop` fixture creates a fresh `Bookstore` for every test, so no test depends on state left by another; lifecycle fixtures (`placed`, `shipped`, `cancelled`) build on it. Every test added by the team carries a `@pytest.mark.req(...)` marker naming the requirements it verifies, and a small pytest plugin (`tools/traceability.py`) generates the requirement → test matrix in `docs/traceability.md`. The starter tests were kept unchanged."));
 add(table("Test files of the final suite (129 test cases).", ["File", "Cases", "Technique / content"], [
   ["`test_starter.py`", "2", "original starter tests, unchanged"],
   ["`test_pricing_discount.py`", "32", "discount partitions, boundaries, complete decision table DR1–DR8"],
@@ -239,7 +239,7 @@ add(table("Requirement coverage by test cases (a case may verify several require
   ["O1", "order validation", "24"], ["O2", "successful order", "17"], ["O3", "ship / cancel", "12"], ["O4", "terminal states", "14"],
 ], [12, 58, 30], { align: [L, L, R], note: "Untraced: the 2 starter tests. Source: docs/traceability.md." }));
 add(h2("4.1 Property-Based and Load Tests"));
-add(P("After the second mutation round, six Hypothesis tests were added. Expected values come from a small reference model written from the requirements (`tests/order_model.py`), never from the application. All properties use `derandomize=True` and at most 200 examples, so generated inputs are identical on every run and cannot make CI flaky. H1–H4 check the discount rate, shipping fee, integer total formula and the bounds 0 ≤ total ≤ subtotal + shipping; H5 checks that negative subtotals are rejected; H6 is a stateful test that drives random sequences of place/ship/cancel (up to 50 steps) and compares every outcome, the stock conservation invariant and stored totals with the model."));
+add(P("Between the two mutation rounds, six Hypothesis [7] tests were added. Expected values come from a small reference model written from the requirements (`tests/order_model.py`); the only exception is the upper bound in H4, which uses the shipping fee of the application, itself checked against the model by H2. All properties use `derandomize=True` and at most 200 examples, so the generated inputs are the same in every run with the same Hypothesis version and do not make CI flaky. H1–H4 check the discount rate, shipping fee, integer total formula and the bounds 0 ≤ total ≤ subtotal + shipping; H5 checks that negative subtotals are rejected; H6 is a stateful test that drives random sequences of place/ship/cancel (up to 50 steps) and compares every outcome, the stock conservation invariant and stored totals with the model."));
 add(P("The load test (`tests/test_load.py`) generates 10,000 operations with `random.Random(2026)` on initial stock A = 500, B = 200, C = 0, compares stock with the model after every operation and recomputes the conservation invariant every 1,000 operations. Timing is recorded but not asserted, because the brief states no performance requirement and a time limit would make the test flaky. The operations run sequentially in one thread and the measured time includes the reference model and all checks, so the test is evidence of consistency, not of application throughput or behaviour under concurrent use."));
 add(table("Load test: operation mix (identical in all three runs).", ["Operation", "Success", "ValueError", "KeyError", "Total"], [
   ["place", "446", "4,514", "0", "4,960"], ["ship", "243", "843", "1,416", "2,502"],
@@ -281,7 +281,7 @@ add(P("Each defect was corrected with a one-line change in its own branch, commi
 
 // ---------------------------------------------------------------- 6 Coverage
 add(h1("6. Coverage Analysis"));
-add(P("Coverage was measured with coverage.py through pytest-cov with branch measurement enabled. Statement coverage is lines-covered / lines-valid and branch coverage is branches-covered / branches-valid, both read from `coverage.xml` (Table 17, Figure 2)."));
+add(P("Coverage was measured with coverage.py [6] through pytest-cov with branch measurement enabled. Statement coverage is lines-covered / lines-valid and branch coverage is branches-covered / branches-valid, both read from `coverage.xml` (Table 17, Figure 2)."));
 add(table("Statement and branch coverage, calculated separately.", ["Run", "Code", "Suite", "Statements", "Branch outcomes"], [
   ["C0", "original", "starter (2)", "30 / 50 = 60.0 %", "11 / 26 = 42.3 %"],
   ["C1", "corrected", "starter (2)", "30 / 50 = 60.0 %", "11 / 26 = 42.3 %"],
@@ -289,7 +289,7 @@ add(table("Statement and branch coverage, calculated separately.", ["Run", "Code
   ["C3", "final", "final (129)", "50 / 50 = 100 %", "26 / 26 = 100 %"],
 ], [8, 14, 18, 30, 30], { align: [L, L, L, R, R] }));
 add(figure("fig/fig_coverage.png", "Statement and branch coverage for the four measurements (from evidence/01_baseline and evidence/03_coverage).", 560));
-add(P("The starter suite misses 20 statements and 15 branch outcomes. All of them are `raise` or `return` statements reached only through conditions the two starter tests never make true, plus the whole `ship` and `cancel` methods, which the starter tests never call. The design-derived suite reaches all of them without any coverage-only tests; this is expected, because every rule of a complete decision table forces a different `return`. C0 and C1 are identical because the corrections changed operators only."));
+add(P("The starter suite misses 20 statements and 15 branch outcomes. All of them are `raise` or `return` statements reached only through conditions the two starter tests never make true, plus the whole `ship` and `cancel` methods, which the starter tests never call. They are listed line by line in `docs/coverage_analysis.md`. The design-derived suite reaches all of them without any coverage-only tests; this is expected, because the complete decision tables reach every `return` and the state × event table exercises `ship` and `cancel` fully. C0 and C1 are identical because the corrections changed only the conditions of existing `if` statements, not the number of statements or branches."));
 add(P("Coverage, however, has clear blind spots, which the project made visible:"));
 add(bullet("**Executed is not checked.** In C0 the starter suite executed the defective lines of D1 (`pricing.py:4`) and D2 (`orders.py:14`) and still passed."));
 add(bullet("**Boundary values.** Branch coverage of `pricing.py:4` is satisfied by subtotals 9,999 and 20,000; it does not require 10,000, the value that exposes D1."));
@@ -298,9 +298,9 @@ add(bullet("**Missing code.** D3 was a missing check. Coverage measures code tha
 
 // ---------------------------------------------------------------- 7 Mutation
 add(h1("7. Mutation Testing"));
-add(P("Mutation analysis measures whether the assertions detect small faults on the covered lines. A reproducible runner (`mutation/run_mutants.py`) copies the project to a temporary directory, applies exactly one change on a given line, runs each suite with a 60-second timeout and records the outcome and the killing tests from JUnit XML. The mutation score is killed / (killed + non-equivalent survived) × 100. No mutant was classified as equivalent, invalid or timed out."));
+add(P("Mutation analysis [1], [3] measures whether the assertions detect small faults on the covered lines. A reproducible runner (`mutation/run_mutants.py`) copies the project to a temporary directory, applies exactly one change on a given line, runs each suite with a 60-second timeout and records the outcome and the killing tests from JUnit XML. The mutation score is killed / (killed + non-equivalent survived) × 100. No mutant was classified as equivalent, invalid or timed out."));
 add(h2("7.1 Round 1 and Round 2"));
-add(P("Round 1 used mutants M1–M12 on the corrected code: the starter suite killed 2 (16.7 %), the expanded suite all 12 (100 %). The mutmut tool, run as a cross-check, killed 99 of 122 automatically generated mutants and revealed two genuine gaps: `Bookstore.place` could stop forwarding the `coupon` or `express` flag to `order_total` without any test failing, because the only placement test with flags used a premium customer, for whom both flags are irrelevant. Round 2 added M13–M18 (including the two forwarding faults) and compared three suites on all 18 mutants (Table 18, Figure 3)."));
+add(P("Round 1 used mutants M1–M12 on the corrected code: the starter suite killed 2 (16.7 %), the expanded suite all 12 (100 %). The mutmut tool [8], run as a cross-check, killed 99 of 122 automatically generated mutants and revealed two genuine gaps: `Bookstore.place` could stop forwarding the `coupon` or `express` flag to `order_total` without any test failing, because the only placement test with flags used a premium customer, for whom both flags are irrelevant. Round 2 added M13–M18 (including the two forwarding faults) and compared three suites on all 18 mutants (Table 18, Figure 3). The tests that kill each mutant are listed per suite in `mutation/results_round1.md` and `mutation/results_round2.md`."));
 const mutRows = [
   ["M1", "pricing.py:2", "`subtotal < 0` → `<= 0`", "relational", "survived", "killed", "killed"],
   ["M2", "pricing.py:4", "`>= 10000` → `> 10000`", "relational", "survived", "killed", "killed"],
@@ -334,9 +334,9 @@ add(table("Mutation scores.", ["Experiment", "Mutants", "Killed", "Survived", "S
 ], [44, 13, 13, 14, 16], { align: [L, R, R, R, R] }));
 add(figure("fig/fig_mutation.png", "Mutation scores of the suites in both rounds and of the mutmut cross-check.", 560));
 add(h2("7.2 Interpretation"));
-add(P("The round-1 expanded suite had 100 % statement and 100 % branch coverage, yet it missed M13 and M14: the forwarding line was executed, but no assertion depended on the forwarded value. Five targeted tests in `test_orders_flags.py` place non-premium orders with a coupon, express shipping, both, the premium flag, and a subtotal at the free-shipping threshold, and assert both the returned and the stored total. They killed M13, M14 and the two mutmut forwarding mutants. The load test and the stateful Hypothesis test, added in the same week, also kill M13 and M14. The starter suite kills only M6 and M12, the two mutants that change the single shipping value and stock update it checks."));
+add(P("The round-1 expanded suite had 100 % statement and 100 % branch coverage, yet it missed M13 and M14: the forwarding line was executed, but no assertion depended on the forwarded value. Five targeted tests in `test_orders_flags.py` place orders with a coupon, with express shipping, with both, with the premium flag, and with a subtotal at the free-shipping threshold, and assert both the returned and the stored total. The first three, which use non-premium orders, killed M13, M14 and the two mutmut forwarding mutants. The load test and the stateful Hypothesis test, added in the same week, also kill M13 and M14. The starter suite kills only M6 and M12, the two mutants that change the single shipping value and stock update it checks."));
 add(P("The two experiments answer different questions and their scores are reported separately. The 100 % score refers to the 18 hand-made mutants only; on the 122 mutants generated automatically by mutmut the final suite scores 101/122 = 82.8 %."));
-add(P("The 21 mutmut survivors only change the text of exception messages (for example `'negative subtotal'` → `'XXnegative subtotalXX'`). The brief specifies the exception type, not the message, so asserting message text would over-specify the oracle. They are reported as survived and are not claimed to be equivalent, because their observable behaviour does differ."));
+add(P("The 21 mutmut survivors only replace or remove the text of exception messages (for example `'negative subtotal'` → `'XXnegative subtotalXX'`). The brief specifies the exception type, not the message, so asserting message text would over-specify the oracle. They are reported as survived and are not claimed to be equivalent, because their observable behaviour does differ."));
 
 // ---------------------------------------------------------------- 8 CI
 const ciRuns = JSON.parse(fs.readFileSync(__dirname + "/../../evidence/05_ci/ci_runs.json", "utf8"));
@@ -353,7 +353,7 @@ add(table("The supplied GitHub Actions workflow (`.github/workflows/tests.yml`).
   ["Failure signal", "non-zero pytest exit code fails the job", "run #20: \"Process completed with exit code 1\""],
 ], [16, 42, 42]));
 add(h2("8.2 Three Recorded Runs"));
-add(P("With the supplied workflow unchanged, three runs were recorded. A boundary fault on P3 was injected on a separate branch so that `main` stayed green: the free-shipping condition `subtotal >= 15000` was changed to `subtotal >= 16000`. The next commit, a `git revert`, restored the code; its tree matched the main branch at the time. The commit IDs below are those recorded by GitHub Actions before the repository history was rewritten; `evidence/git_history.md` maps them to the current IDs."));
+add(P("With the supplied GitHub Actions [9] workflow unchanged, three runs were recorded. A boundary fault on P3 was injected on a separate branch so that `main` stayed green: the free-shipping condition `subtotal >= 15000` was changed to `subtotal >= 16000`. The next commit, a `git revert`, restored the code; its tree matched the main branch at the time. The commit IDs below are those recorded by GitHub Actions before the repository history was rewritten; `evidence/git_history.md` maps them to the current IDs."));
 add(table("The three required CI runs.", ["Run", "Purpose", "Commit", "Result", "Tests"], [
   ["#19", "corrected application, full suite (`main`)", recordedSha(19), "success", "129 passed"],
   ["#20", "temporary fault injected (`ci-fault-demo`)", recordedSha(20), "**failure**", "14 failed, 115 passed"],
@@ -369,15 +369,15 @@ add(table("Tests that detected the injected fault in run #20.", ["Detecting test
   ["`test_seeded_10000_operation_consistency`", "1", "load and consistency test"],
   ["**Total**", "**14**", ""],
 ], [52, 10, 38], { align: [L, R, L] }));
-add(P("Only subtotals between 15,000 and 15,999 behave differently under the fault, so only tests using a value in that range could detect it; four independent techniques did. The starter suite alone, whose only shipping test uses 5,000, would have passed."));
+add(P("Only subtotals between 15,000 and 15,999 behave differently under the fault, so only tests using a value in that range could detect it. Decision-table, boundary value, order-total, property-based and load tests all did. The starter suite alone, whose only shipping test uses 5,000, would have passed."));
 add(figure("fig/fig_ci.png", "Failing tests in selected CI runs: the original code, the three fix pull requests, the final suite, the injected fault and its revert, and the Python 3.11–3.13 matrix (source: evidence/05_ci/ci_runs.json).", 560));
 add(h2("8.3 Improvements after the Required Runs"));
 add(P("After the three runs, the workflow was improved in a separate pull request (#9): a matrix over Python 3.11, 3.12 and 3.13 with `fail-fast: false`; action versions that run on Node.js 24 (`checkout@v5`, `setup-python@v6`, `upload-artifact@v6`), which removed the Node.js 20 deprecation warning shown in runs #19–#21; JUnit XML and HTML coverage uploaded per Python version (artifact names must be unique in `upload-artifact` v4 and later); and a job summary (`tools/ci_summary.py`) with test counts and separate statement and branch coverage. In runs #22 and #23 all three jobs passed with 129 tests each."));
-add(P("Over the project, CI acted as the regression safety net: it was red on the original code, showed the failure count falling with every fix, stayed green for every later pull request and caught the injected regression in one 21-second run. No branch-protection rule was configured; pull requests #4 and #5 were merged while red on purpose (the remaining failures belonged to the other defects, checked against the expected counts) and every other pull request was merged only after a green run."));
+add(P("Over the project, CI acted as the regression safety net: it was red on the original code, showed the failure count falling with every fix, stayed green for every later pull request and caught the injected regression in one 21-second run. No branch-protection rule was configured; pull requests #4 and #5 were merged while red on purpose (the remaining failures belonged to the other defects, checked against the expected counts) and every other pull request was merged only after a green run. Runs #48 and #49 are also red: they repeat the two intermediate fix branches, which were pushed again on 20 December after the history rewrite, and show the expected 1 and 4 failures."));
 
 // ---------------------------------------------------------------- 9 Flaky
 add(h1("9. Flaky-Test Investigation"));
-add(P("Two common causes of flaky tests were demonstrated in `flaky_demo/`, which lies outside the collected `tests/` directory (`testpaths = [\"tests\"]`) so that no unstable test remains in the final suite. Each version was run at least ten times (`flaky_demo/run_flaky_demo.py`)."));
+add(P("Two known causes of flaky tests [4], order dependence and randomness, were demonstrated in `flaky_demo/`, which lies outside the collected `tests/` directory (`testpaths = [\"tests\"]`) so that no unstable test remains in the final suite. Each version was run ten times (`flaky_demo/run_flaky_demo.py`)."));
 add(bullet("**Order dependence.** Two tests shared one module-level `Bookstore`: a writer ordered all 10 units and a reader asserted that the stock was still 10. Each test passed alone; with random ordering (pytest-randomly, seeds 1–10) the reader failed whenever it ran second. Repair: a function-scoped fixture returning a fresh store (test isolation)."));
 add(bullet("**Uncontrolled randomness.** A test ordered `random.randint(1, 12)` units from a stock of 10 with an unseeded generator, so it failed whenever the draw exceeded 10. Repair: a locally seeded generator plus explicit boundary cases 1 and 10 (valid) and 11 (rejected) (controlled dependencies)."));
 add(table("Flaky-test demonstration results (source: evidence/07_flaky/runs.csv).", ["Cause", "Before: pass / fail", "After: pass / fail", "Repair"], [
@@ -388,13 +388,13 @@ add(P("As additional evidence of isolation, the real 129-test suite was run in t
 
 // ---------------------------------------------------------------- 10 Dashboard
 add(h1("10. Results Dashboard"));
-add(P("All results are summarised on a single self-contained web page, `dashboard/index.html` (Figure 5). It is generated by `python tools/build_dashboard.py`, which re-runs the test suite and reads every other figure from the evidence files: coverage XML, mutation CSVs, mutmut status lists, the isolation check, the CI run history exported by `tools/export_ci_runs.py`, and the load and flaky results. No number on the page is typed by hand."));
+add(P("All results are summarised on a single self-contained web page, `dashboard/index.html` (Figure 5). It is generated by `python tools/build_dashboard.py`, which re-runs the test suite and reads every other figure from the evidence files: coverage XML, mutation CSVs, mutmut status lists, the isolation check, the CI run history exported by `tools/export_ci_runs.py`, and the load and flaky results. The result figures are read from these files; titles, explanatory text and the issue and pull-request numbers are part of the script."));
 add(figure("fig/fig_dashboard.png", "Dashboard snapshot at export (" + ciRuns.length + " CI runs, " + ciRuns.filter(r => r.conclusion === "success").length + " successful). Later pushes create additional runs.", 580));
 
 // ---------------------------------------------------------------- 11 Conclusion
 add(h1("11. Conclusion"));
 add(h2("11.1 Which Tests Were Most Effective?"));
-add(P("Boundary value analysis exposed D1 at exactly 10,000 cents and D2 when the requested quantity equalled the available stock; state-transition row T4 exposed D3 by cancelling a shipped order and checking that stock was not restored. In round 1 of the mutation experiment, boundary, decision-table and formula tests killed the ten mutants the starter suite missed. In round 2, the targeted flag-forwarding tests, the load test and the stateful Hypothesis test each killed both M13 and M14. The injected CI fault was caught by 14 tests from four techniques. The most effective tests were those that paired one requirement with an exact, observable expected value at a boundary."));
+add(P("Boundary value analysis exposed D1 at exactly 10,000 cents and D2 when the requested quantity equalled the available stock; state-transition row T4 exposed D3 by cancelling a shipped order and checking that stock was not restored. In round 1 of the mutation experiment, boundary, decision-table and formula tests killed the ten mutants the starter suite missed. In round 2, the targeted flag-forwarding tests, the load test and the stateful Hypothesis test each killed both M13 and M14. The injected CI fault was caught by 14 tests, among them decision-table, boundary value, property-based and load tests. Overall, the most effective tests were those that compared an exact expected value from the requirements at a boundary or after an invalid transition."));
 add(h2("11.2 Did High Coverage Guarantee Defect Detection?"));
 add(P("No. The starter suite executed the defective lines of D1 and D2 and still passed, and coverage could not reveal the missing guard behind D3. The round-1 expanded suite reached 100 % statement and 100 % branch coverage but killed only 16 of 18 mutants (88.9 %); M13 and M14 survived because the forwarded flags did not influence any asserted value. Coverage showed what was executed; mutation testing showed what was actually checked."));
 add(h2("11.3 How Did CI Support Regression Testing?"));
@@ -405,7 +405,7 @@ add(bullet("Hypothesis tests use bounded value ranges and at most 200 examples p
 add(bullet("The brief has no performance requirement, so load-test timings are informative only; concurrent use was not tested."));
 add(bullet("Input types outside the brief's contract (e.g. non-integer cents) were not tested."));
 add(bullet("The flaky demonstration covers two causes (shared state and uncontrolled randomness), not all known causes."));
-add(bullet("Results come from one development machine and the GitHub runners; the repository is private, so links require access."));
+add(bullet("Results come from the local environments listed in the evidence files and from the GitHub runners; the repository is private, so links require access."));
 add(P("Overall, systematic design from the requirements found all three defects, coverage located untested code but not weak assertions, mutation analysis exposed the remaining gaps, and CI kept every result reproducible as the project changed."));
 
 // ---------------------------------------------------------------- 12 Contribution
@@ -465,7 +465,7 @@ add(table("Where the evidence for each part is stored in the repository.", ["Par
 // ================================================================ title page + document
 const titlePage = [
   new Paragraph({ children: [new TextRun({ text: "MANISA CELAL BAYAR UNIVERSITY", bold: true, font: FONT, size: 28 })], alignment: C, spacing: { before: 600, after: 80 } }),
-  new Paragraph({ children: [new TextRun({ text: "Faculty of Engineering", font: FONT, size: 26 })], alignment: C, spacing: { after: 40 } }),
+  new Paragraph({ children: [new TextRun({ text: "Faculty of Engineering and Natural Sciences", font: FONT, size: 26 })], alignment: C, spacing: { after: 40 } }),
   new Paragraph({ children: [new TextRun({ text: "Department of Computer Engineering", font: FONT, size: 26 })], alignment: C, spacing: { after: 1200 } }),
   new Paragraph({ children: [new TextRun({ text: "SOFTWARE TESTING", bold: true, font: FONT, size: 28 })], alignment: C, spacing: { after: 80 } }),
   new Paragraph({ children: [new TextRun({ text: "Term Project Report", font: FONT, size: 26 })], alignment: C, spacing: { after: 900 } }),

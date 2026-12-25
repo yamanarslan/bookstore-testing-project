@@ -3,7 +3,8 @@
 The [requirement oracle](test_design.md) defines the expected rates, charges,
 totals, and order transitions. The shared Python model computes those values
 from the rules and tracks its own stock and orders. It never calls the application
-to produce an expected result.
+to produce an expected result. The upper bound in H4 is the one check outside the
+model: it uses the shipping fee of the application, which H2 compares with the model.
 
 | ID | Property | Requirements |
 | --- | --- | --- |

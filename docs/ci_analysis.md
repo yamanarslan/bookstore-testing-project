@@ -78,7 +78,8 @@ The branch is kept, unmerged, as evidence.
 
 Tests at 14,999 and below and above 16,000 still passed, as expected: only subtotals in
 [15,000, 15,999] change behaviour, so only tests with a value in that range could catch it.
-The fault was caught by four independent techniques; the starter suite alone (one shipping
+The fault was caught by decision-table, boundary value, order-total, property-based and load
+tests; the starter suite alone (one shipping
 test at 5,000) would not have detected it.
 
 ## 3. How CI supported regression testing
@@ -116,3 +117,6 @@ artifacts. Screenshot: `evidence/05_ci/screenshot_run22_python_matrix.jpg`.
 * No branch protection rule was configured, so a red run did not block merging; PRs #4 and #5
   were merged red on purpose (remaining failures belonged to the other defects) after checking
   the expected failure counts, and every other PR was merged only after a green run.
+* Runs #48 and #49 are red because the intermediate branches `fix/d2-exact-stock` and
+  `fix/d1-premium-threshold` were pushed again on 20 December after the history rewrite
+  (`evidence/git_history.md`). They repeat the expected 1 and 4 failures.

@@ -141,7 +141,7 @@ Justification:
 
 ## 4. Order lifecycle state-transition table (O1–O4)
 
-States: **NONE** (order ID unknown), **PLACED**, **SHIPPED**, **CANCELLED** (terminal states in bold italics below).
+States: **NONE** (order ID unknown), **PLACED**, **SHIPPED**, **CANCELLED** (the last two are terminal).
 
 ### 4.1 State diagram (text)
 
@@ -175,8 +175,8 @@ for both the exception and the absence of side effects (state snapshot before ==
 
 * Fresh objects only: the `shop` fixture creates a new `Bookstore` per test; lifecycle
   fixtures (`placed`, `shipped`, `cancelled`) are built on top of it.
-* Every invalid-input test uses `pytest.raises` **and** compares a deep snapshot of
-  `stock` and `orders` taken before the call.
-* Each test carries `@pytest.mark.req(...)`; `docs/traceability.md` is generated from
+* Every invalid-input test uses `pytest.raises`. Tests of `Bookstore` also compare a deep
+  snapshot of `stock` and `orders` taken before the call; the pricing functions have no state.
+* Each added test carries `@pytest.mark.req(...)`; `docs/traceability.md` is generated from
   these markers (`python -m pytest --collect-only -q -p tools.traceability`).
 * `tests/test_starter.py` is kept unchanged.

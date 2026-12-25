@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import os
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")) + "/"
-plt.rcParams.update({"font.family": "serif", "font.serif": ["Liberation Serif"], "font.size": 10,
+plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"], "font.size": 10,
                      "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 220})
 DARK, LIGHT = "#3a3a3a", "#a8a8a8"
 
@@ -57,7 +57,7 @@ ax.barh(ys, [s[0] for _, s in items], color=cols, height=0.6)
 for y, (_, s) in zip(ys, items):
     ax.text(s[0] + 1, y, f"{s[0]:.1f} % ({s[1]}/{s[2]})", va="center", fontsize=8.5)
 ax.set_yticks(ys); ax.set_yticklabels([n for n, _ in items], fontsize=9)
-ax.set_xlim(0, 125); ax.set_xticks([0, 25, 50, 75, 100]); ax.set_xlabel("Mutation score (%)")
+ax.set_xlim(0, 135); ax.set_xticks([0, 25, 50, 75, 100]); ax.set_xlabel("Mutation score (%)")
 ax.xaxis.grid(True, color="#e5e5e5"); ax.set_axisbelow(True)
 fig.tight_layout(); fig.savefig("fig/fig_mutation.png")
 

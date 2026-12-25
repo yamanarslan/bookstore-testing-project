@@ -12,8 +12,8 @@
 "7. Mutation Testing": 11,
 "7.1 Round 1 and Round 2": 12,
 "7.2 Interpretation": 13,
-"8. Continuous Integration": 14,
-"8.1 Workflow Inspection": 14,
+"8. Continuous Integration": 13,
+"8.1 Workflow Inspection": 13,
 "8.2 Three Recorded Runs": 14,
 "8.3 Improvements after the Required Runs": 15,
 "9. Flaky-Test Investigation": 15,
@@ -21,10 +21,10 @@
 "11. Conclusion": 17,
 "11.1 Which Tests Were Most Effective?": 17,
 "11.2 Did High Coverage Guarantee Defect Detection?": 17,
-"11.3 How Did CI Support Regression Testing?": 18,
-"11.4 Limitations": 18,
+"11.3 How Did CI Support Regression Testing?": 17,
+"11.4 Limitations": 17,
 "12. Contribution Statement": 18,
-"References": 19,
-"Appendix A. Reproducing the Results": 19,
-"Appendix B. Evidence Index": 20
+"References": 18,
+"Appendix A. Reproducing the Results": 18,
+"Appendix B. Evidence Index": 19
 }

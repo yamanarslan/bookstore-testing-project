@@ -352,7 +352,7 @@ add(table("The supplied GitHub Actions workflow (`.github/workflows/tests.yml`).
   ["Failure signal", "non-zero pytest exit code fails the job", "run #20: \"Process completed with exit code 1\""],
 ], [16, 42, 42]));
 add(h2("8.2 Three Recorded Runs"));
-add(P("With the supplied workflow unchanged, three runs were recorded. A boundary fault on P3 was injected on a separate branch so that `main` stayed green: the free-shipping condition `subtotal >= 15000` was changed to `subtotal >= 16000`. The next commit, a `git revert`, restored the code; its tree matched the main branch at the time. The commit IDs below are those recorded by GitHub Actions before the repository history was rewritten."));
+add(P("With the supplied workflow unchanged, three runs were recorded. A boundary fault on P3 was injected on a separate branch so that `main` stayed green: the free-shipping condition `subtotal >= 15000` was changed to `subtotal >= 16000`. The next commit, a `git revert`, restored the code; its tree matched the main branch at the time. The commit IDs below are those recorded by GitHub Actions before the repository history was rewritten; `evidence/git_history.md` maps them to the current IDs."));
 add(table("The three required CI runs.", ["Run", "Purpose", "Commit", "Result", "Tests"], [
   ["#19", "corrected application, full suite (`main`)", recordedSha(19), "success", "129 passed"],
   ["#20", "temporary fault injected (`ci-fault-demo`)", recordedSha(20), "**failure**", "14 failed, 115 passed"],
@@ -455,6 +455,7 @@ add(table("Where the evidence for each part is stored in the repository.", ["Par
   ["CI", "`docs/ci_analysis.md`, `evidence/05_ci/` (logs of runs #19–#21, screenshots, run history JSON)"],
   ["Property and load tests", "`docs/property_and_load_tests.md`, `evidence/06_load/`"],
   ["Flaky tests", "`docs/flaky_investigation.md`, `flaky_demo/`, `evidence/07_flaky/`"],
+  ["Commit history", "`evidence/git_history.md` (all commits, one commit per defect fix, commit ID mapping)"],
   ["Consistency check", "`evidence/consistency_check.md`"],
   ["Dashboard", "`dashboard/index.html`, `tools/build_dashboard.py`"],
 ], [22, 78]));

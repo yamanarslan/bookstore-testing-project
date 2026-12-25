@@ -55,6 +55,7 @@ The flaky demo is deliberately outside `tests/`; `pytest` only collects `tests/`
 | `docs/property_and_load_tests.md` | Hypothesis property/stateful tests and the load test |
 | `docs/flaky_investigation.md` | Flaky-test causes and repairs |
 | `docs/ci_analysis.md` | CI workflow inspection and the three recorded runs |
+| `evidence/git_history.md` | Commit history, the fix commit of each defect, and the mapping of commit IDs cited in the documents |
 
 ## Continuous integration
 

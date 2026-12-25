@@ -219,8 +219,8 @@ def build():
              "good" if now["failed"] == 0 and now["exit"] == 0 else "bad"),
         tile("Statement coverage", f"{pct(c['lc'], c['lv']):.0f} %", f"{c['lc']} / {c['lv']} statements"),
         tile("Branch coverage", f"{pct(c['bc'], c['bv']):.0f} %", f"{c['bc']} / {c['bv']} branch outcomes"),
-        tile("Mutation score", f"{final['score']:.0f} %", f"{final['killed']} / {final['total']} hand-made mutants"),
-        tile("mutmut", f"{pct(mm2['killed'], mm2['total']):.1f} %", f"{mm2['killed']} / {mm2['total']} killed"),
+        tile("Hand-made mutants", f"{final['score']:.0f} %", f"{final['killed']} / {final['total']} killed"),
+        tile("mutmut mutants", f"{pct(mm2['killed'], mm2['total']):.1f} %", f"{mm2['killed']} / {mm2['total']} killed"),
         tile("Defects fixed", f"{len(DEFECTS)} / {len(DEFECTS)}", f"{iso.get('none', 0)} failing tests on original code"),
         tile("CI runs", f"{len(runs)}", f"{green} green · {len(runs) - green} red"),
     ])

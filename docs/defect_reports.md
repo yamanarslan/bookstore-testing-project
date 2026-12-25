@@ -9,6 +9,8 @@ python -m pytest -v
 ```
 
 Full output: `evidence/02_defects/expanded_on_original.txt` (JUnit XML alongside).
+To repeat this run and the isolation check below, use `python baseline/run_baseline.py`; the
+original code is included in `baseline/bookstore/`.
 CI confirmation: GitHub Actions run #1 on `main` (commit `9191340`) failed; run #2 on
 `baseline-original` (starter suite only) passed.
 

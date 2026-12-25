@@ -154,7 +154,7 @@ add(table("Environment and tools.", ["Item", "Version / setting"], [
 
 // ---------------------------------------------------------------- 2 Setup and baseline
 add(h1("2. Setup and Baseline"));
-add(P("The starter code was committed unchanged as the first commit (`eb887ca`) and is kept on the branch `baseline-original`, so the original behaviour remains accessible. Before any test was added, the two starter tests were run with branch coverage (`evidence/01_baseline/`)."));
+add(P("The starter code was committed unchanged as the first commit (`eb887ca`) and is kept on the branch `baseline-original`, so the original behaviour remains accessible. The submitted ZIP also contains it in `baseline/bookstore/`. Before any test was added, the two starter tests were run with branch coverage (`evidence/01_baseline/`)."));
 add(...code(["python -m pip install -r requirements.txt",
   "python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml"]));
 add(table("Baseline: starter suite on the original code.", ["Measure", "Result"], [
@@ -240,15 +240,15 @@ add(table("Requirement coverage by test cases (a case may verify several require
 ], [12, 58, 30], { align: [L, L, R], note: "Untraced: the 2 starter tests. Source: docs/traceability.md." }));
 add(h2("4.1 Property-Based and Load Tests"));
 add(P("After the second mutation round, six Hypothesis tests were added. Expected values come from a small reference model written from the requirements (`tests/order_model.py`), never from the application. All properties use `derandomize=True` and at most 200 examples, so generated inputs are identical on every run and cannot make CI flaky. H1–H4 check the discount rate, shipping fee, integer total formula and the bounds 0 ≤ total ≤ subtotal + shipping; H5 checks that negative subtotals are rejected; H6 is a stateful test that drives random sequences of place/ship/cancel (up to 50 steps) and compares every outcome, the stock conservation invariant and stored totals with the model."));
-add(P("The load test (`tests/test_load.py`) generates 10,000 operations with `random.Random(2026)` on initial stock A = 500, B = 200, C = 0, compares stock with the model after every operation and recomputes the conservation invariant every 1,000 operations. Timing is recorded but not asserted, because the brief states no performance requirement and a time limit would make the test flaky."));
+add(P("The load test (`tests/test_load.py`) generates 10,000 operations with `random.Random(2026)` on initial stock A = 500, B = 200, C = 0, compares stock with the model after every operation and recomputes the conservation invariant every 1,000 operations. Timing is recorded but not asserted, because the brief states no performance requirement and a time limit would make the test flaky. The operations run sequentially in one thread and the measured time includes the reference model and all checks, so the test is evidence of consistency, not of application throughput or behaviour under concurrent use."));
 add(table("Load test: operation mix (identical in all three runs).", ["Operation", "Success", "ValueError", "KeyError", "Total"], [
   ["place", "446", "4,514", "0", "4,960"], ["ship", "243", "843", "1,416", "2,502"],
   ["cancel", "203", "837", "1,498", "2,538"], ["**Total**", "**892**", "**6,194**", "**2,914**", "**10,000**"],
-], [28, 18, 18, 18, 18], { align: [L, R, R, R, R], note: "Loop times of the three runs: 0.483 s, 0.483 s, 0.474 s (about 21,000 operations/s). Source: evidence/06_load/load_run.txt." }));
+], [28, 18, 18, 18, 18], { align: [L, R, R, R, R], note: "Loop times of the three runs: 0.483 s, 0.483 s, 0.474 s (about 21,000 operations/s, including model and checks). Source: evidence/06_load/load_run.txt." }));
 
 // ---------------------------------------------------------------- 5 Defects
 add(h1("5. Defect Detection and Correction"));
-add(P("The 117-case expanded suite was run against the unmodified implementation: **10 failed and 107 passed** (`evidence/02_defects/expanded_on_original.txt`). To confirm that each failure has exactly one cause, each correction was applied alone to a scratch copy and the suite re-run (Table 13). The failures split 6 / 3 / 1, so every recorded failure is explained by exactly one of three defects."));
+add(P("The 117-case expanded suite was run against the unmodified implementation: **10 failed and 107 passed** (`evidence/02_defects/expanded_on_original.txt`). To confirm that each failure has exactly one cause, each correction was applied alone to a scratch copy and the suite re-run (Table 13). The failures split 6 / 3 / 1, so every recorded failure is explained by exactly one of three defects. Both results can be repeated with `python baseline/run_baseline.py`, which runs the suite on the included original code."));
 add(table("Isolation check: failures remaining when one correction is applied alone.", ["Correction applied", "Failures remaining", "Failures removed"], [
   ["none (original code)", "10", "–"], ["D1 only", "4", "6"], ["D2 only", "7", "3"], ["D3 only", "9", "1"],
 ], [50, 25, 25], { align: [L, R, R] }));
@@ -335,6 +335,7 @@ add(table("Mutation scores.", ["Experiment", "Mutants", "Killed", "Survived", "S
 add(figure("fig/fig_mutation.png", "Mutation scores of the suites in both rounds and of the mutmut cross-check.", 560));
 add(h2("7.2 Interpretation"));
 add(P("The round-1 expanded suite had 100 % statement and 100 % branch coverage, yet it missed M13 and M14: the forwarding line was executed, but no assertion depended on the forwarded value. Five targeted tests in `test_orders_flags.py` place non-premium orders with a coupon, express shipping, both, the premium flag, and a subtotal at the free-shipping threshold, and assert both the returned and the stored total. They killed M13, M14 and the two mutmut forwarding mutants. The starter suite kills only M6 and M12, the two mutants that change the single shipping value and stock update it checks."));
+add(P("The two experiments answer different questions and their scores are reported separately. The 100 % score refers to the 18 hand-made mutants only; on the 122 mutants generated automatically by mutmut the final suite scores 101/122 = 82.8 %."));
 add(P("The 21 mutmut survivors only change the text of exception messages (for example `'negative subtotal'` → `'XXnegative subtotalXX'`). The brief specifies the exception type, not the message, so asserting message text would over-specify the oracle. They are reported as survived and are not claimed to be equivalent, because their observable behaviour does differ."));
 
 // ---------------------------------------------------------------- 8 CI
@@ -401,7 +402,7 @@ add(P("CI re-ran the whole suite on every push and pull request. It made the def
 add(h2("11.4 Limitations"));
 add(bullet("Mutants were hand-selected (12 + 6) and mutmut was the only mutation tool; its 21 message-text survivors were kept by decision."));
 add(bullet("Hypothesis tests use bounded value ranges and at most 200 examples per property."));
-add(bullet("The brief has no performance requirement, so load-test timings are informative only."));
+add(bullet("The brief has no performance requirement, so load-test timings are informative only; concurrent use was not tested."));
 add(bullet("Input types outside the brief's contract (e.g. non-integer cents) were not tested."));
 add(bullet("The flaky demonstration covers two causes (shared state and uncontrolled randomness), not all known causes."));
 add(bullet("Results come from one development machine and the GitHub runners; the repository is private, so links require access."));
@@ -437,9 +438,10 @@ add(table("Commands.", ["Purpose", "Command"], [
   ["Starter suite only", "`python -m pytest -v tests/test_starter.py`"],
   ["Coverage", "`python -m pytest --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml`"],
   ["Traceability matrix", "`python -m pytest --collect-only -q -p tools.traceability`"],
+  ["Defects on the original code", "`python baseline/run_baseline.py`"],
   ["Load test only", "`python -m pytest -m load -s -q`"],
   ["Mutation round 1 / 2", "`python mutation/run_mutants.py --round 1` / `--round 2`"],
-  ["mutmut (Linux, macOS, WSL)", "`pip install mutmut && mutmut run && mutmut results`"],
+  ["mutmut (Linux, macOS, WSL)", "`pip install mutmut==3.10.0 && mutmut run && mutmut results`"],
   ["Flaky demonstration", "`pip install -r flaky_demo/requirements-demo.txt && python flaky_demo/run_flaky_demo.py`"],
   ["Results dashboard", "`python tools/build_dashboard.py`"],
 ], [26, 74]));
@@ -449,7 +451,7 @@ add(h1("Appendix B. Evidence Index"));
 add(table("Where the evidence for each part is stored in the repository.", ["Part", "Files"], [
   ["Baseline", "`evidence/01_baseline/` (environment, starter run, coverage)"],
   ["Test design", "`docs/test_design.md`, `docs/traceability.md`"],
-  ["Defects", "`docs/defect_reports.md`, `evidence/02_defects/` (failures on original code, isolation check, CI per fix); GitHub issues #1–#3, PRs #4–#6"],
+  ["Defects", "`baseline/` (original code and reproduction script), `docs/defect_reports.md`, `evidence/02_defects/` (failures on original code, isolation check, CI per fix); GitHub issues #1–#3, PRs #4–#6"],
   ["Coverage", "`docs/coverage_analysis.md`, `evidence/03_coverage/` (XML, terminal output, HTML report)"],
   ["Mutation", "`docs/mutation_round1.md`, `docs/mutation_round2.md`, `mutation/`, `evidence/04_mutation/`"],
   ["CI", "`docs/ci_analysis.md`, `evidence/05_ci/` (logs of runs #19–#21, screenshots, run history JSON)"],

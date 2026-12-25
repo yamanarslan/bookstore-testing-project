@@ -40,6 +40,11 @@ identical counts. The [load evidence](../evidence/06_load/load_run.txt) includes
 throughput, rejection cases, and pytest durations. There is no performance
 threshold in the requirements. The test reports elapsed time and asserts behavior.
 
+The operations run one after another in a single thread. The measured time includes
+the reference model, the generator and all checks, so the reported rate is not the
+throughput of the application alone. Concurrent use is not covered: the requirements
+do not mention it.
+
 ```sh
 python -m pytest -m load -s -q -p no:cacheprovider
 python -m pytest -q -m 'not load'

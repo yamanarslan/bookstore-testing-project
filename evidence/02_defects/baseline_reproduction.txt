@@ -1,0 +1,18 @@
+Original code, starter suite:  0 failed, 2 passed
+Original code, expanded suite: 10 failed, 107 passed
+  FAILED tests.test_orders_lifecycle::test_T4_shipped_cancel_rejected
+  FAILED tests.test_orders_lifecycle::test_cancelled_stock_can_be_ordered_again
+  FAILED tests.test_orders_place::test_place_exactly_last_unit
+  FAILED tests.test_orders_place::test_place_quantity_within_stock[10-0]
+  FAILED tests.test_orders_place::test_place_stores_total_calculated_with_flags
+  FAILED tests.test_pricing_discount::test_discount_complete_decision_table[DR1]
+  FAILED tests.test_pricing_discount::test_discount_complete_decision_table[DR2]
+  FAILED tests.test_pricing_discount::test_premium_and_coupon_do_not_stack[10000-15]
+  FAILED tests.test_pricing_discount::test_premium_discount_threshold_boundaries[10000-15]
+  FAILED tests.test_pricing_total::test_total_formula[10000-True-False-False-9000]
+Same failing tests as the recorded run: yes
+
+Isolation check (expanded suite, one correction applied alone):
+  D1 corrected: 4 failures remain, 6 removed
+  D2 corrected: 7 failures remain, 3 removed
+  D3 corrected: 9 failures remain, 1 removed

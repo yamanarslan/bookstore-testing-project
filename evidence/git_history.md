@@ -57,6 +57,8 @@ dates and commit order are the same in both versions.
 | 42 | `a6d7669` | `29e452e` | Şekip Yaman Arslan | 2026-12-19 23:32 | Merge pull request #14: Report build tooling |
 | 43 | `c2c5790` | – | Şekip Yaman Arslan | 2026-12-20 19:53 | Final: refresh CI history and dashboard, apply team decisions, rebuild report |
 | 44 | `80b41ec` | – | Şekip Yaman Arslan | 2026-12-20 19:55 | Merge pull request #15 from yamanarslan/final-submission |
+| 45 | `3163185` | – | Şekip Yaman Arslan | 2026-12-25 23:09 | Submission check: add commit history to the evidence, fix Figure 3 labels |
+| 46 | `f4e2807` | – | Şekip Yaman Arslan | 2026-12-25 23:10 | Merge pull request #16: Submission check |
 
 Branch `ci-fault-demo` (kept unmerged; required CI runs #20 and #21):
 

@@ -52,6 +52,9 @@ The same pairs fail when mutmut passes `None` for the corresponding flag rather
 than `False`. Each targeted test checks the returned total and the stored total
 for a non-premium order.
 
+M13 and M14 also fail the load test `test_seeded_10000_operation_consistency` and
+the stateful Hypothesis test `TestBookstoreMachine`.
+
 [mutmut](../evidence/04_mutation/mutmut_round2.md) improved from 99 to 101 kills
 out of 122. The remaining 21 mutants change exception messages. The requirements
 specify exception types, so these mutants remain recorded as survivors.

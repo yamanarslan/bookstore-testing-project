@@ -2,7 +2,7 @@
 
 `bookstore/` is the application as supplied by the instructor, before any correction. It is
 identical to the first commit (`eb887ca`) and to the branch `baseline-original`, and it is
-included here so that the defects can be reproduced without access to the private repository.
+included here so that the defects can be reproduced without access to the repository.
 It still contains the three defects. The corrected application is `../bookstore/`.
 
 From the project root:

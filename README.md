@@ -4,8 +4,7 @@
 
 Software Testing Project – test engineering of the supplied Online Bookstore application
 (Şekip Yaman Arslan, Umut Şahin). The requirements in the project brief (§4) are the test
-oracle; the implementation is not the specification. The badge is visible only to people
-with access to this private repository.
+oracle; the implementation is not the specification.
 
 The original, unmodified starter code is included in `baseline/bookstore/`. It is also preserved in
 the first commit (`eb887ca`) and on the `baseline-original` branch.

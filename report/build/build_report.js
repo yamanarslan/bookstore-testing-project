@@ -131,7 +131,7 @@ add(pageBreak());
 // ---------------------------------------------------------------- 1 Introduction
 add(h1("1. Introduction"));
 add(P("The project is a test-engineering exercise on a deliberately small application: `bookstore/pricing.py` computes discount rates, shipping fees and order totals, and `bookstore/orders.py` manages inventory and an order lifecycle. The application contains planted defects. The task is to design tests systematically from the requirements, find and correct the defects, measure the adequacy of the tests with coverage and mutation analysis, and support the work with continuous integration (CI), all with reproducible evidence."));
-add(P("Throughout the report, the requirements of the project brief (§4) are the only oracle. They are referred to by the identifiers in Table 1. All amounts are integer cents. The work was carried out in a private GitHub repository; every number in this report is taken from a file in that repository and the file is named next to the claim or in Appendix B."));
+add(P("Throughout the report, the requirements of the project brief (§4) are the only oracle. They are referred to by the identifiers in Table 1. All amounts are integer cents. The work was carried out in a GitHub repository; every number in this report is taken from a file in that repository and the file is named next to the claim or in Appendix B."));
 add(table("Requirement identifiers used for traceability.", ["ID", "Requirement (project brief §4)"], [
   ["P1", "A negative subtotal raises `ValueError`; zero is a valid subtotal."],
   ["P2", "Premium customers: 15 % discount for subtotals of at least 10,000, otherwise 10 %. Non-premium: 5 % with a coupon, otherwise 0 %. Premium and coupon discounts do not stack."],
@@ -148,7 +148,7 @@ add(table("Environment and tools.", ["Item", "Version / setting"], [
   ["Property-based testing", "Hypothesis 6.x (`derandomize=True`)"],
   ["Mutation testing", "own reproducible runner (`mutation/run_mutants.py`), mutmut 3.10.0"],
   ["Flaky-test demonstration", "pytest-randomly 3.x (demo only)"],
-  ["Version control and CI", "Git, GitHub (private repository), GitHub Actions on `ubuntu-latest`"],
+  ["Version control and CI", "Git, GitHub, GitHub Actions on `ubuntu-latest`"],
   ["Repository", `${REPO}`],
 ], [30, 70]));
 
@@ -405,7 +405,7 @@ add(bullet("Hypothesis tests use bounded value ranges and at most 200 examples p
 add(bullet("The brief has no performance requirement, so load-test timings are informative only; concurrent use was not tested."));
 add(bullet("Input types outside the brief's contract (e.g. non-integer cents) were not tested."));
 add(bullet("The flaky demonstration covers two causes (shared state and uncontrolled randomness), not all known causes."));
-add(bullet("Results come from the local environments listed in the evidence files and from the GitHub runners; the repository is private, so links require access."));
+add(bullet("Results come from the local environments listed in the evidence files and from the GitHub runners. GitHub keeps run logs and artifacts only for a limited time, so the logs of the three required runs are stored in `evidence/05_ci/`."));
 add(P("Overall, systematic design from the requirements found all three defects, coverage located untested code but not weak assertions, mutation analysis exposed the remaining gaps, and CI kept every result reproducible as the project changed."));
 
 // ---------------------------------------------------------------- 12 Contribution

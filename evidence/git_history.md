@@ -1,6 +1,6 @@
 # Git history of the submitted project
 
-The repository is private and the submitted ZIP does not contain the `.git` directory, so the
+The submitted ZIP does not contain the `.git` directory, so the
 commit history of `main` up to `619314b` is listed here (oldest first, times in UTC+03:00).
 
 ## Commit IDs

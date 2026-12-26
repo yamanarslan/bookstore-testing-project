@@ -110,8 +110,8 @@ artifacts. Screenshot: `evidence/05_ci/screenshot_run22_python_matrix.jpg`.
 
 ## 5. Limitations
 
-* The repository is private, so the README badge and run links work only for collaborators
-  (and the instructor once given access).
+* GitHub keeps run logs and artifacts only for a limited time. The logs of the three required
+  runs and the run history are therefore stored in `evidence/05_ci/`.
 * CI checks the same deterministic suite on every push; it does not run the mutation
   experiment or mutmut (too slow per push and not required to pass).
 * No branch protection rule was configured, so a red run did not block merging; PRs #4 and #5

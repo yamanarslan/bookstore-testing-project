@@ -405,7 +405,7 @@ footer {{ color: var(--ink2); font-size: 12px; margin-top: 22px; }}
 <main>
 <header>
   <h1>Online Bookstore – test results dashboard</h1>
-  <p>Software Testing Project · Şekip Yaman Arslan, Umut Şahin · built {built} from commit <code>{sha}</code> · <a href="{repo}">repository</a> (private)</p>
+  <p>Software Testing Project · Şekip Yaman Arslan, Umut Şahin · built {built} from commit <code>{sha}</code> · <a href="{repo}">repository</a></p>
 </header>
 
 <div class="tiles">{tiles}</div>
